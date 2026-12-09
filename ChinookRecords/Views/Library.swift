@@ -37,7 +37,7 @@ private struct ArtistResults: View {
                 .onAppear { if artist.id == artists.last?.id { $artists.loadMore() } }
             }
             .onDelete { offsets in
-                do { try $artists.delete(atOffsets: offsets) } catch { failure = error }
+                do throws(DatabaseError) { try $artists.delete(atOffsets: offsets) } catch { failure = error }
             }
             if $artists.count < $artists.totalCount {
                 Text("\($artists.count) of \($artists.totalCount)").foregroundStyle(.secondary)
