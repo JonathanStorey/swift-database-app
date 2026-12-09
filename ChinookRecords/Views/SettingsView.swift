@@ -66,7 +66,8 @@ struct SettingsView: View {
                 }
                 Button("Delete Unrated Tracks Under 30 Seconds", role: .destructive) {
                     run {
-                        let deleted: [Track] = try context.delete(Track.self, where: #Predicate { $0.milliseconds < 30_000 && $0.rating == .unrated }, in: preferences.zone)
+                        let unrated: Rating = .unrated   // #Predicate refuses `.unrated` without its type
+                        let deleted: [Track] = try context.delete(Track.self, where: #Predicate { $0.milliseconds < 30_000 && $0.rating == unrated }, in: preferences.zone)
                         message = "Deleted \(deleted.count) tracks as drafts. Save or discard them above."
                     }
                 }
