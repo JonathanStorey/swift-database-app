@@ -90,7 +90,7 @@ struct SyncStatus<Value: Codable & Identifiable>: View where Value.ID: Codable &
 
     var body: some View {
         Section("Sync") {
-            let tag: AppDatabase.Server.Tag? = try? context.tag(of: value, in: zone)
+            let tag: AppServer.Tag? = try? context.tag(of: value, in: zone)
             LabeledContent("Server Tag", value: tag.map { "\($0)" } ?? "Never synced")
             LabeledContent("Pending", value: ((try? context.isPending(value, in: zone)) ?? false) ? "Yes" : "No")
             if let failure = try? context.failure(of: value, in: zone) {

@@ -51,6 +51,14 @@ run on a device or simulator to confirm.
     that is itself read through `@Referenced`, and `@Referenced` is made in `init` from a value in hand, so the row
     needs a second view (`InvoiceLineRow.LineContent`) that is created once the line has been read.
 
+11a. **A to-one `@Referenced` cannot be assigned.** `@Referenced var card: LoyaltyCard?` has a get-only
+    `wrappedValue`, so `card = edited` does not compile, while `$card` is a `Binding` that takes the same assignment.
+    Every write goes through `$card.wrappedValue = …`, unlike `@State`, `@Binding` and `@DataStorage`, whose
+    `wrappedValue` is `nonmutating set`. (`CustomerDetail`, loyalty card)
+11b. **`Database` does not expose its server type.** `AppDatabase.Server.Tag` does not compile, since `Server` is
+    only the generic parameter's name. The app keeps a second alias, `AppServer`, to name `Tag` and `Zone`. A
+    `typealias Server = Server`-style member (as `Context` could carry too) would let one alias do.
+
 ## Writing
 
 11. **No integer ids.** Chinook numbers its rows. New values get `nextID(of:in:)`, a fetch of the largest id plus one,

@@ -96,11 +96,11 @@ struct CustomerDetail: View {
                     Button("Add 10 Points") {
                         var edited: LoyaltyCard = card
                         edited.points.rawValue += 10
-                        self.card = edited   // the same value edited: drafted through the reference's binding
+                        $card.wrappedValue = edited   // the same value edited: drafted through the reference's binding
                     }
-                    Button("Remove Card", role: .destructive) { self.card = nil }   // the card itself stays
+                    Button("Remove Card", role: .destructive) { $card.wrappedValue = nil }   // the card itself stays
                 } else {
-                    Button("Issue Card") { self.card = LoyaltyCard(number: String(Int.random(in: 100_000...999_999))) }
+                    Button("Issue Card") { $card.wrappedValue = LoyaltyCard(number: String(Int.random(in: 100_000...999_999))) }
                 }
             }
             Section("\(invoices.count) Invoices") {
@@ -137,7 +137,7 @@ struct InvoiceDetail: View {
             Section("Lines") {
                 // Each row reads one element reference alone.
                 ForEach(invoice.lines) { InvoiceLineRow(line: $0) }
-                LabeledContent("Total", value: lines.map(\.total).reduce(0, +), format: .currency(code: "USD"))
+                LabeledContent("Total", value: lines.map(\.total).reduce(Decimal.zero, +), format: .currency(code: "USD"))
             }
         }
         .navigationTitle("Invoice \(invoice.id)")

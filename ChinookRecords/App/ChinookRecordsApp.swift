@@ -2,8 +2,9 @@ import SwiftDatabase
 import SwiftUI
 
 /// The database every view reads. Only `Local` exists today. A syncable server is picked by adding a `Backend` case and
-/// pointing this alias at `Database<ThatServer>`: views name the context type, so the alias is the one place to change.
-typealias AppDatabase = LocalDatabase
+/// pointing `AppServer` at it: views name the context type, so the alias is the one place to change.
+typealias AppServer = Local
+typealias AppDatabase = Database<AppServer>
 
 /// The servers the app can open its database with, chosen in Settings and read at launch.
 enum Backend: String, CaseIterable, Identifiable {
