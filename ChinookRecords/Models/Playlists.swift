@@ -10,6 +10,11 @@ struct Playlist: Codable, Identifiable, Hashable, Sendable {
     var notes: String = ""
     @References var tracks: References<Track>
     @References(deleteRule: .deleteOrphans) var moods: References<Mood>
+
+    init(id: Int, name: String) {
+        self.id = id
+        self.name = name
+    }
 }
 
 /// A mood's id is its lowercased name, so two devices that each add "Chill" make one mood.

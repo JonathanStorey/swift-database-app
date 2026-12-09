@@ -72,6 +72,12 @@ run on a device or simulator to confirm.
 
 ## Models
 
+0. **The memberwise initializer only works inside the model's own file.** The macros store each reference in a
+   `private var _albums`, and a private stored property makes Swift's synthesized memberwise initializer `fileprivate`,
+   so `LoyaltyCard(number:)` from a view fails with "expected 'from:'". Models.md says "the memberwise initializer
+   still works and leaves the references out", which is only true in the same file. Every model here now carries a
+   hand-written `init`. Making the peer storage `internal` (with an underscore name) or generating an `init` would fix it.
+
 14. **`@Transient` cannot survive a `Binding` edit.** **verify** `TrackDetail`'s Play button sets `lastPlayed`
     through the row's binding, which drafts the value and then reads it back from the context. If the draft is
     stored encoded, the transient is `nil` again at once, and `@Transient` is useless for anything edited through

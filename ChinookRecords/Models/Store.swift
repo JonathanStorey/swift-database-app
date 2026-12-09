@@ -31,6 +31,18 @@ struct Employee: Codable, Identifiable, Hashable, Sendable {
     @References var customers: References<Customer>
 
     var name: String { "\(firstName) \(lastName)" }
+
+    init(id: Int, firstName: String, lastName: String, title: String, birthDate: Date?, hireDate: Date?, address: Address, phone: String?, email: String) {
+        self.id = id
+        self.firstName = firstName
+        self.lastName = lastName
+        self.title = title
+        self.birthDate = birthDate
+        self.hireDate = hireDate
+        self.address = address
+        self.phone = phone
+        self.email = email
+    }
 }
 
 struct Customer: Codable, Identifiable, Hashable, Sendable {
@@ -46,6 +58,16 @@ struct Customer: Codable, Identifiable, Hashable, Sendable {
     @Reference(deleteRule: .cascade) var card: Reference<LoyaltyCard>
 
     var name: String { "\(firstName) \(lastName)" }
+
+    init(id: Int, lastName: String, firstName: String, company: String?, address: Address, phone: String?, email: String) {
+        self.id = id
+        self.lastName = lastName
+        self.firstName = firstName
+        self.company = company
+        self.address = address
+        self.phone = phone
+        self.email = email
+    }
 }
 
 struct LoyaltyCard: Codable, Identifiable, Hashable, Sendable {
@@ -53,6 +75,10 @@ struct LoyaltyCard: Codable, Identifiable, Hashable, Sendable {
     var number: String
     var points: PlayCount = PlayCount(rawValue: 0)
     @Reference(from: \Customer.card) var holder: Reference<Customer>
+
+    init(number: String) {
+        self.number = number
+    }
 }
 
 struct Invoice: Codable, Identifiable, Hashable, Sendable {
@@ -61,6 +87,12 @@ struct Invoice: Codable, Identifiable, Hashable, Sendable {
     var billing: Address = Address()
     @Reference(from: \Customer.invoices) var customer: Reference<Customer>
     @References(deleteRule: .cascade) var lines: References<InvoiceLine>
+
+    init(id: Int, date: Date, billing: Address) {
+        self.id = id
+        self.date = date
+        self.billing = billing
+    }
 }
 
 struct InvoiceLine: Codable, Identifiable, Hashable, Sendable {
@@ -71,4 +103,10 @@ struct InvoiceLine: Codable, Identifiable, Hashable, Sendable {
     @Reference var track: Reference<Track>
 
     var total: Decimal { unitPrice * Decimal(quantity) }
+
+    init(id: Int, unitPrice: Decimal, quantity: Int) {
+        self.id = id
+        self.unitPrice = unitPrice
+        self.quantity = quantity
+    }
 }

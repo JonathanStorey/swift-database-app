@@ -14,6 +14,11 @@ struct Artist: Codable, Identifiable, Hashable, Sendable {
     /// A portrait the user picks, kept beside the value rather than in its JSON.
     @Asset var portrait: Artwork? = nil
     @References(deleteRule: .cascade) var albums: References<Album>
+
+    init(id: Int, name: String = "") {
+        self.id = id
+        self.name = name
+    }
 }
 
 struct Album: Codable, Identifiable, Hashable, Sendable {
@@ -23,6 +28,11 @@ struct Album: Codable, Identifiable, Hashable, Sendable {
     @Asset var cover: Artwork? = nil
     @Reference(from: \Artist.albums) var artist: Reference<Artist>
     @References(deleteRule: .cascade) var tracks: References<Track>
+
+    init(id: Int, title: String = "") {
+        self.id = id
+        self.title = title
+    }
 }
 
 struct Track: Codable, Identifiable, Hashable, Sendable {
@@ -46,12 +56,26 @@ struct Track: Codable, Identifiable, Hashable, Sendable {
     @References(from: \Track.self) var similar: References<Track>
 
     var duration: Duration { .milliseconds(milliseconds) }
+
+    init(id: Int, name: String = "", composer: String? = nil, milliseconds: Int = 0, bytes: Int = 0, unitPrice: Decimal = 0) {
+        self.id = id
+        self.name = name
+        self.composer = composer
+        self.milliseconds = milliseconds
+        self.bytes = bytes
+        self.unitPrice = unitPrice
+    }
 }
 
 struct Genre: Codable, Identifiable, Hashable, Sendable {
     var id: Int
     @Indexed var name: String = ""
     @References(from: \Track.genre) var tracks: References<Track>
+
+    init(id: Int, name: String) {
+        self.id = id
+        self.name = name
+    }
 }
 
 /// Answers nothing: `Track.mediaType` is a one-sided reference.
