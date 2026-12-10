@@ -1,0 +1,32 @@
+# Generate the Xcode project with `xcodegen generate` (brew install xcodegen). The .xcodeproj is not committed.
+name: ChinookRecords
+options:
+  bundleIdPrefix: com.jonathanstorey
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  SwiftDatabase:
+    url: https://github.com/JonathanStorey/swift-database
+    branch: main
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY: YES
+    SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+targets:
+  ChinookRecords:
+    type: application
+    platform: iOS
+    sources: [ChinookRecords]
+    dependencies:
+      - package: SwiftDatabase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jonathanstorey.ChinookRecords
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Chinook Records
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
