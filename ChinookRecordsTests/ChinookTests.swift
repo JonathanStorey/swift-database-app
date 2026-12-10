@@ -8,7 +8,7 @@ import Testing
 ///
 /// Each test opens its own database, so they run in any order. Counts come from the JSON itself: a change to the seed
 /// that drops a row or a reference fails here, not in the simulator.
-@MainActor
+@MainActor @Suite(.serialized)   // one at a time, so the printed timings are not shared with other tests' seeds
 struct ChinookTests {
     let database: AppDatabase
     let context: AppDatabase.Context
