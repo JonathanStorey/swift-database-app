@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0C107DE89B338E76BF2F4987 /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745E4B88AD5FB4D7E8262831 /* Playlists.swift */; };
+		1DB8D4FB2934D69B8752FD2F /* ChinookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452BADE969EE9CD0CA274A4F /* ChinookTests.swift */; };
 		35C1DCB1C8004D7F2A69D9FC /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6A9790C1A043B9C86D17A6 /* Library.swift */; };
 		3991A61C3080DD264811DDFE /* Values.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7722621C0464D9BAD7F85714 /* Values.swift */; };
 		4E1C8D37E749376254DC1BB8 /* TrackDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D02EA068354427198E314C9 /* TrackDetail.swift */; };
@@ -25,9 +26,20 @@
 		F923F4E947A20DB7706454B3 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3B2F9D8BE19E6ADDB2970E /* Store.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		7C1B96117EADCACFA6E2AC7C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2BA5DC71514AB5AA3904536 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7CF6CA10B026986BB5E00147;
+			remoteInfo = ChinookRecords;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		2D02EA068354427198E314C9 /* TrackDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDetail.swift; sourceTree = "<group>"; };
 		3B22E3B985D2B3B45308B52F /* Database+Chinook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Database+Chinook.swift"; sourceTree = "<group>"; };
+		452BADE969EE9CD0CA274A4F /* ChinookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinookTests.swift; sourceTree = "<group>"; };
 		49A58D3E1DE8A8AA2912265E /* PlaylistViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistViews.swift; sourceTree = "<group>"; };
 		4B6A9790C1A043B9C86D17A6 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		525790D18ED9BD372FC11369 /* StoreViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreViews.swift; sourceTree = "<group>"; };
@@ -40,6 +52,7 @@
 		BAA3E7CB986C96794A9A0FAD /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
 		C934167D9291F3D60B976960 /* ChinookRecordsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinookRecordsApp.swift; sourceTree = "<group>"; };
 		CBBF2F850C2B8EB341FB4E4F /* Chinook.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Chinook.json; sourceTree = "<group>"; };
+		CDC10330E5AAAE7FF5CB0BE2 /* ChinookRecordsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChinookRecordsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DCC53A7B26141D65BB9159D7 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
 		FC4E4394C9FDE68CA2913C74 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -93,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				76C4CBFA05E3CEAB870E7DD6 /* ChinookRecords.app */,
+				CDC10330E5AAAE7FF5CB0BE2 /* ChinookRecordsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -118,10 +132,19 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		C12E300854C46987A6348670 /* ChinookRecordsTests */ = {
+			isa = PBXGroup;
+			children = (
+				452BADE969EE9CD0CA274A4F /* ChinookTests.swift */,
+			);
+			path = ChinookRecordsTests;
+			sourceTree = "<group>";
+		};
 		CF2C9B45D8DD45E0DC55EBE5 = {
 			isa = PBXGroup;
 			children = (
 				AEA865E4101D2FCD588540DB /* ChinookRecords */,
+				C12E300854C46987A6348670 /* ChinookRecordsTests */,
 				870E8A78D1F7B416D85686D2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -137,6 +160,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1C5095E4B2B27F107AF4441C /* ChinookRecordsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCF589E2CFBFACD8D58EDEBC /* Build configuration list for PBXNativeTarget "ChinookRecordsTests" */;
+			buildPhases = (
+				395613BDF1AB1F1423EBF02F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				973B02324C23E7252ABF6EDD /* PBXTargetDependency */,
+			);
+			name = ChinookRecordsTests;
+			packageProductDependencies = (
+			);
+			productName = ChinookRecordsTests;
+			productReference = CDC10330E5AAAE7FF5CB0BE2 /* ChinookRecordsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		7CF6CA10B026986BB5E00147 /* ChinookRecords */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 32925442F37456E845AD6D3D /* Build configuration list for PBXNativeTarget "ChinookRecords" */;
@@ -186,6 +227,7 @@
 			projectRoot = "";
 			targets = (
 				7CF6CA10B026986BB5E00147 /* ChinookRecords */,
+				1C5095E4B2B27F107AF4441C /* ChinookRecordsTests */,
 			);
 		};
 /* End PBXProject section */
@@ -202,6 +244,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		395613BDF1AB1F1423EBF02F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DB8D4FB2934D69B8752FD2F /* ChinookTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C108AE952F7E25030063174A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -224,6 +274,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		973B02324C23E7252ABF6EDD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7CF6CA10B026986BB5E00147 /* ChinookRecords */;
+			targetProxy = 7C1B96117EADCACFA6E2AC7C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		057D0BC731A12F83E7F93F30 /* Release */ = {
@@ -304,6 +362,42 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		68EF86A5FC72A43A49E89D6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanstorey.ChinookRecordsTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChinookRecords.app/ChinookRecords";
+			};
+			name = Release;
+		};
+		9497FD8474F827E781178D59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanstorey.ChinookRecordsTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChinookRecords.app/ChinookRecords";
+			};
+			name = Debug;
 		};
 		AD607852F19E573B0C29254C /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -408,6 +502,15 @@
 			buildConfigurations = (
 				AD607852F19E573B0C29254C /* Debug */,
 				057D0BC731A12F83E7F93F30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCF589E2CFBFACD8D58EDEBC /* Build configuration list for PBXNativeTarget "ChinookRecordsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9497FD8474F827E781178D59 /* Debug */,
+				68EF86A5FC72A43A49E89D6F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
