@@ -14,8 +14,6 @@ jobs:
       - run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
           swift --version
-          brew install xcodegen
-          xcodegen generate
       - run: |
           status=0
           xcodebuild build -project ChinookRecords.xcodeproj -scheme ChinookRecords \
