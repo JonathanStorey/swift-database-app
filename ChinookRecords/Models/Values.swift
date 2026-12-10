@@ -29,9 +29,9 @@ struct Preferences: Codable, Hashable, Sendable {
     var trackSort: TrackSort = .name
     var showsComposer: Bool = true
     var autosaveSeconds: Int = 0
-    /// The zone the library tabs read. "Default" is `Local.defaultZone`.
-    var zone: String = Local.defaultZone
-    var zones: [String] = [Local.defaultZone]
+    /// The zone the library tabs read, put in the environment with `databaseZone(_:)`.
+    var zone: Zone = .default
+    var zones: [Zone] = [.default]
 }
 
 /// One value per zone, under a key, such as a crate's display name and color.

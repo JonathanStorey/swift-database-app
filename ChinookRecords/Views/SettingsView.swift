@@ -4,7 +4,6 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.undoManager) private var undoManager
-    @AppStorage("backend") private var backend: Backend = .local
     @DataStorage("preferences") private var preferences = Preferences()
     @State private var newZone: String = ""
     @State private var activity = Activity()
@@ -13,13 +12,6 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section {
-                // Read at launch: the database's type names its server, so switching servers reopens it.
-                Picker("Server", selection: $backend) {
-                    ForEach(Backend.allCases) { Text($0.title).tag($0) }
-                }
-            } header: { Text("Sync") } footer: { Text("Only this device is available. A syncable server will be listed here.") }
-
             Section("Edits") {
                 LabeledContent("Unsaved Changes", value: context.hasChanges ? "Yes" : "No")
                 Button("Save") { run { try context.save() } }.disabled(!context.hasChanges)
@@ -43,14 +35,14 @@ struct SettingsView: View {
 
             ZonesSection(preferences: $preferences, newZone: $newZone, run: run)
 
-            Section("Contents of \(preferences.zone)") {
+            Section("Contents of \(preferences.zone.name)") {
                 Counts(zone: preferences.zone)
             }
 
             Section("Batch Operations") {
                 Button("Raise Prices Under $1 by 10%") {
                     run {
-                        let zone: String = preferences.zone
+                        let zone: Zone = preferences.zone
                         try context.database.transaction { batch in
                             batch.update(Track.self, where: #Predicate { $0.unitPrice < 1 }, in: zone) { $0.unitPrice *= Decimal(string: "1.1")! }
                         }
@@ -58,7 +50,7 @@ struct SettingsView: View {
                 }
                 Button("Reset Every Play Count") {
                     run {
-                        let zone: String = preferences.zone
+                        let zone: Zone = preferences.zone
                         try context.database.transaction { batch in
                             batch.update(Track.self, where: #Predicate { $0.plays.rawValue > 0 }, in: zone) { $0.plays.rawValue = 0 }
                         }
@@ -73,7 +65,7 @@ struct SettingsView: View {
                 }
                 Button("Insert 1,000 Playlists in the Background") {
                     let database: AppDatabase = context.database
-                    let zone: String = preferences.zone
+                    let zone: Zone = preferences.zone
                     Task.detached {
                         let start: ContinuousClock.Instant = .now
                         let first: Int = (try database.fetch(Playlist.self, sortBy: [SortDescriptor(\.id, order: .reverse)], limit: 1, in: zone).first?.id ?? 0) + 1
@@ -126,16 +118,17 @@ private struct ZonesSection: View {
                 ZoneRow(zone: zone, run: run)
             }
             .onDelete { offsets in
-                for zone in offsets.map({ preferences.zones[$0] }) where zone != Local.defaultZone {
+                for zone in offsets.map({ preferences.zones[$0] }) where zone != .default {
                     // Every value in the zone, as deletions that sync. Drafts until saved.
                     run { try context.delete(zone: zone) }
                     preferences.zones.removeAll { $0 == zone }
-                    if preferences.zone == zone { preferences.zone = Local.defaultZone }
+                    if preferences.zone == zone { preferences.zone = .default }
                 }
             }
             TextField("New Zone", text: $newZone)
                 .onSubmit {
-                    if !newZone.isEmpty, !preferences.zones.contains(newZone) { preferences.zones.append(newZone) }
+                    // A name the user typed is checked first, since an invalid one traps as a `Zone`.
+                    if Zone.isValid(newZone), !preferences.zones.contains(Zone(newZone)) { preferences.zones.append(Zone(newZone)) }
                     newZone = ""
                 }
         } header: { Text("Zones") } footer: {
@@ -146,25 +139,25 @@ private struct ZonesSection: View {
 
 private struct ZoneName: View {
     @DataStorage private var settings: ZoneSettings
-    let zone: String
+    let zone: Zone
 
-    init(zone: String) {
+    init(zone: Zone) {
         self.zone = zone
         _settings = DataStorage(wrappedValue: ZoneSettings(), "zone", in: zone)
     }
 
     var body: some View {
-        Text(settings.displayName.isEmpty ? zone : settings.displayName)
+        Text(settings.displayName.isEmpty ? zone.name : settings.displayName)
     }
 }
 
 private struct ZoneRow: View {
     @Environment(AppDatabase.Context.self) private var context
     @DataStorage private var settings: ZoneSettings
-    let zone: String
+    let zone: Zone
     let run: (() throws -> Void) -> Void
 
-    init(zone: String, run: @escaping (() throws -> Void) -> Void) {
+    init(zone: Zone, run: @escaping (() throws -> Void) -> Void) {
         self.zone = zone
         self.run = run
         // One value per zone, under the same key in each.
@@ -175,7 +168,7 @@ private struct ZoneRow: View {
         VStack(alignment: .leading) {
             HStack {
                 Circle().fill(Color(hue: settings.hue, saturation: 0.7, brightness: 0.9)).frame(width: 12, height: 12)
-                TextField(zone, text: $settings.displayName)
+                TextField(zone.name, text: $settings.displayName)
             }
             Slider(value: $settings.hue, in: 0...1)
             Button("Seed with Chinook") {
@@ -189,7 +182,7 @@ private struct ZoneRow: View {
 
 private struct Counts: View {
     @Environment(AppDatabase.Context.self) private var context
-    let zone: String
+    let zone: Zone
 
     var body: some View {
         // Each count is observed, so it refreshes as values come and go.

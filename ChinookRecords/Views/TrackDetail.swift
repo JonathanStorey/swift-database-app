@@ -3,8 +3,8 @@ import SwiftUI
 
 struct TrackDetail: View {
     @Environment(AppDatabase.Context.self) private var context
+    @Environment(\.databaseZone) private var zone
     @Binding var track: Track
-    private let zone: String
     @Referenced private var album: Album?
     @Referenced private var genre: Genre?
     @Referenced private var mediaType: MediaType?
@@ -13,18 +13,17 @@ struct TrackDetail: View {
     @Records private var genres: [Genre]
     @Records private var allPlaylists: [Playlist]
 
-    init(track: Binding<Track>, zone: String) {
+    init(track: Binding<Track>) {
         _track = track
-        self.zone = zone
         let value: Track = track.wrappedValue
         _album = Referenced(value.album)
         _genre = Referenced(value.genre)
         _mediaType = Referenced(value.mediaType)
         _playlists = Referenced(value.playlists)
         _similar = Referenced(value.similar)
-        // The zone comes in as an argument: a query is made in `init`, where the environment cannot be read.
-        _genres = Records(sortBy: [SortDescriptor(\.name)], in: zone)
-        _allPlaylists = Records(sortBy: [SortDescriptor(\.name)], in: zone)
+        // Both read the environment's zone as the view updates, though they are made here in `init`.
+        _genres = Records(sortBy: [SortDescriptor(\.name)])
+        _allPlaylists = Records(sortBy: [SortDescriptor(\.name)])
     }
 
     var body: some View {
@@ -48,13 +47,7 @@ struct TrackDetail: View {
                     ForEach(genres) { Text($0.name).tag(Optional($0)) }
                 }
                 LabeledContent("Plays", value: track.plays.rawValue.formatted())
-                if let lastPlayed = track.lastPlayed {
-                    LabeledContent("Last Played Here", value: lastPlayed.formatted(date: .omitted, time: .standard))
-                }
-                Button("Play", systemImage: "play.fill") {
-                    track.plays.rawValue += 1
-                    track.lastPlayed = .now   // @Transient: kept in this draft only, never saved
-                }
+                Button("Play", systemImage: "play.fill") { track.plays.rawValue += 1 }
             }
             Section("Playlists") {
                 ForEach(playlists) { NavigationLink($0.name, value: Route.playlist($0.id)) }
@@ -85,7 +78,7 @@ struct TrackDetail: View {
 /// With `Local` the tag and failure are `Never`, so this always reads "Never synced" and pending once saved.
 struct SyncStatus<Value: Codable & Identifiable>: View where Value.ID: Codable & Sendable {
     @Environment(AppDatabase.Context.self) private var context
-    @Environment(\.zone) private var zone
+    @Environment(\.databaseZone) private var zone
     let value: Value
 
     var body: some View {

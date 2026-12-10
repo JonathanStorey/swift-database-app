@@ -46,8 +46,6 @@ struct Track: Codable, Identifiable, Hashable, Sendable {
     var plays: PlayCount = PlayCount(rawValue: 0)
     /// Added after the first version: `JSONDefaultable` fills saved values that lack it.
     var rating: Rating = .unrated
-    /// When this device last played it, kept only in memory: never stored or synced, `nil` after every fetch.
-    @Transient var lastPlayed: Date? = nil
 
     @Reference(from: \Album.tracks) var album: Reference<Album>
     @Reference var genre: Reference<Genre>

@@ -1,38 +1,20 @@
 import SwiftDatabase
 import SwiftUI
 
-/// The database every view reads. Only `Local` exists today. A syncable server is picked by adding a `Backend` case and
-/// pointing `AppServer` at it: views name the context type, so the alias is the one place to change.
+/// The database every view reads. The app runs on `Local` only: a server is chosen when the app is built, never while
+/// it runs, and views name the context type, so these aliases are the one place to change it.
 typealias AppServer = Local
 typealias AppDatabase = Database<AppServer>
 
-/// The servers the app can open its database with, chosen in Settings and read at launch.
-enum Backend: String, CaseIterable, Identifiable {
-    case local
-
-    var id: Self { self }
-
-    var title: String {
-        switch self {
-        case .local: "On This Device"
-        }
-    }
-}
-
 @main struct ChinookRecordsApp: App {
-    @AppStorage("backend") private var backend: Backend = .local
-
     var body: some Scene {
         WindowGroup {
-            switch backend {
-            case .local:
-                RootView()
-                    .database(for: .chinook) { result in
-                        guard case .success(let database) = result else { return }
-                        // The database is Sendable, so the seed runs off the main actor in one transaction.
-                        Task.detached { try database.seedChinook() }
-                    }
-            }
+            RootView()
+                .database(for: .chinook) { result in
+                    guard case .success(let database) = result else { return }
+                    // The database is Sendable, so the seed runs off the main actor in one transaction.
+                    Task.detached { try database.seedChinook() }
+                }
         }
     }
 }

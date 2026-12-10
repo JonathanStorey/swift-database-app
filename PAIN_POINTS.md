@@ -3,6 +3,23 @@
 Friction and design gaps found while building Chinook Records against swift-database `main`, grouped into the
 changes that would answer them. Jonathan's notes from the first review are kept as **Jonathan:** lines.
 
+## Status (December 10)
+
+| Group | Outcome | Where |
+|---|---|---|
+| A. Zones | **Resolved differently.** A concrete library `Zone` replaced server-typed zones, so points 1 to 4 are gone. `.databaseZone(_:)` puts the zone in the environment, `@Records` and `@DataStorage` without `in:` read it, and no view takes a zone parameter any more. Points 5 and 6 stay open (below). | database #43, #44 |
+| B. List to detail | **Resolved.** `@Record` reads one value by id, so every route here is `RecordDestination(value: Record(Album.self, id: id))`. The `Route` enum stays as plain navigation data. | database #45 |
+| C. `@Referenced` | **Settled by design, no change.** Wrapped values are get-only everywhere: edits go through `$card`. Chains still take a nested view (point 10). | wrapper review 12/9 |
+| D. Models | **Resolved.** `@Transient` removed, rawValue key paths already worked (now tested), Models.md says to write an `init`. | database #46 |
+| E. Writing | **Resolved.** Integer and `Date` ids documented as an app's own choice. The seed now writes references with `batch.insert(id:into:at:in:)` and keeps no dictionaries. 17 and 18 left as they are. | database #46 |
+| F. Docs | **Resolved**, except 22 (Linux type-check), which stays a CI job on macOS. | database #44, #46 |
+
+Still open:
+- **5.** Context reference calls take no zone (they use the holder's zone). Copying an album to another zone copies
+  the value only, which the Library page now says outright.
+- **6.** Context `insert(_:into:at:)` and `remove(_:from:at:)` require `Source: Sendable`, batch calls do not.
+- **10.** A reference of a reference (invoice line, then its track) needs a nested view with its own `@Referenced`.
+
 ## A. One server, and `Local` has one zone
 
 1. **The server is chosen at compile time.** Views read `@Environment(AppDatabase.Context.self)`, whose type names the

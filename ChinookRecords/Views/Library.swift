@@ -6,10 +6,9 @@ import SwiftUI
 
 struct ArtistList: View {
     @State private var search: String = ""
-    let zone: String
 
     var body: some View {
-        ArtistResults(search: search, zone: zone)
+        ArtistResults(search: search)
             .id(search)   // a new search starts again from one batch
             .searchable(text: $search)
             .navigationTitle("Artists")
@@ -18,14 +17,14 @@ struct ArtistList: View {
 
 private struct ArtistResults: View {
     @Environment(AppDatabase.Context.self) private var context
+    @Environment(\.databaseZone) private var zone
     @Records private var artists: [Artist]
     @State private var failure: DatabaseError?
-    private let zone: String
 
-    init(search: String, zone: String) {
+    init(search: String) {
         let predicate: Predicate<Artist>? = search.isEmpty ? nil : #Predicate { $0.name.localizedStandardContains(search) }
-        _artists = Records(where: predicate, sortBy: [SortDescriptor(\.name)], batchSize: 50, in: zone)
-        self.zone = zone
+        // No `in:`: the query reads the zone `databaseZone(_:)` put in the environment.
+        _artists = Records(where: predicate, sortBy: [SortDescriptor(\.name)], batchSize: 50)
     }
 
     var body: some View {
@@ -54,7 +53,7 @@ private struct ArtistResults: View {
 
 struct ArtistDetail: View {
     @Environment(AppDatabase.Context.self) private var context
-    @Environment(\.zone) private var zone
+    @Environment(\.databaseZone) private var zone
     @Binding var artist: Artist
     @Referenced private var albums: [Album]
 
@@ -90,7 +89,7 @@ struct ArtistDetail: View {
 
 struct AlbumDetail: View {
     @Environment(AppDatabase.Context.self) private var context
-    @Environment(\.zone) private var zone
+    @Environment(\.databaseZone) private var zone
     @Binding var album: Album
     @Referenced private var artist: Artist?
     @Referenced private var tracks: [Track]
@@ -167,10 +166,9 @@ struct ArtworkPicker: View {
 struct TrackList: View {
     @State private var search: String = ""
     @DataStorage("preferences") private var preferences = Preferences()
-    let zone: String
 
     var body: some View {
-        TrackResults(search: search, sort: preferences.trackSort, showsComposer: preferences.showsComposer, zone: zone)
+        TrackResults(search: search, sort: preferences.trackSort, showsComposer: preferences.showsComposer)
             .id("\(search)\(preferences.trackSort)")
             .searchable(text: $search, prompt: "Name or composer")
             .navigationTitle("Tracks")
@@ -186,7 +184,7 @@ private struct TrackResults: View {
     @Records private var tracks: [Track]
     let showsComposer: Bool
 
-    init(search: String, sort: Preferences.TrackSort, showsComposer: Bool, zone: String) {
+    init(search: String, sort: Preferences.TrackSort, showsComposer: Bool) {
         let predicate: Predicate<Track>? = search.isEmpty ? nil : #Predicate {
             $0.name.localizedStandardContains(search) || ($0.composer ?? "").localizedStandardContains(search)
         }
@@ -195,7 +193,7 @@ private struct TrackResults: View {
         case .price: [SortDescriptor(\.unitPrice, order: .reverse), SortDescriptor(\.name)]
         case .plays: [SortDescriptor(\.plays.rawValue, order: .reverse), SortDescriptor(\.name)]
         }
-        _tracks = Records(where: predicate, sortBy: sortBy, batchSize: 100, in: zone)
+        _tracks = Records(where: predicate, sortBy: sortBy, batchSize: 100)
         self.showsComposer = showsComposer
     }
 

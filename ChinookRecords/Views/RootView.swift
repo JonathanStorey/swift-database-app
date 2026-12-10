@@ -8,15 +8,15 @@ struct RootView: View {
 
     var body: some View {
         TabView {
-            Tab("Library", systemImage: "music.note.house") { NavigationStack { ArtistList(zone: preferences.zone).routes() } }
-            Tab("Tracks", systemImage: "music.note.list") { NavigationStack { TrackList(zone: preferences.zone).routes() } }
-            Tab("Playlists", systemImage: "list.star") { NavigationStack { PlaylistList(zone: preferences.zone).routes() } }
-            Tab("Store", systemImage: "cart") { NavigationStack { StoreView(zone: preferences.zone).routes() } }
+            Tab("Library", systemImage: "music.note.house") { NavigationStack { ArtistList().routes() } }
+            Tab("Tracks", systemImage: "music.note.list") { NavigationStack { TrackList().routes() } }
+            Tab("Playlists", systemImage: "list.star") { NavigationStack { PlaylistList().routes() } }
+            Tab("Store", systemImage: "cart") { NavigationStack { StoreView().routes() } }
             Tab("Settings", systemImage: "gear") { NavigationStack { SettingsView() } }
         }
-        // Each view rebuilds its queries when the zone changes, since `@Records` keeps its first query's batches.
+        // Every `@Records` and `@DataStorage` below reads this zone. Each view starts again from one batch when it changes.
         .id(preferences.zone)
-        .environment(\.zone, preferences.zone)
+        .databaseZone(preferences.zone)
         .onChange(of: undoManager, initial: true) { context.undoManager = undoManager }
         .onChange(of: preferences.autosaveSeconds, initial: true) { _, seconds in
             context.autosave = seconds > 0 ? .whenIdle(for: .seconds(seconds)) : .whenInactive

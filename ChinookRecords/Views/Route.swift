@@ -1,8 +1,8 @@
 import SwiftDatabase
 import SwiftUI
 
-/// Where a navigation link goes. Chinook's ids are all `Int`, so a bare id cannot say which type it names, and a
-/// `Reference` cannot be made from a value in hand, so each case names its type.
+/// Where a navigation link goes. Chinook's ids are all `Int`, so a bare id cannot say which type it names, and each
+/// case names its type.
 enum Route: Hashable {
     case artist(Artist.ID)
     case album(Album.ID)
@@ -14,49 +14,40 @@ enum Route: Hashable {
 }
 
 extension View {
-    /// Shows each `Route` in the environment's zone, reading the value through a query on its id so the detail view
-    /// edits it through a `Binding` and hears every change made elsewhere.
+    /// Shows each `Route` in the environment's zone, reading the value with `@Record` so the detail view edits it
+    /// through a `Binding` and hears every change made elsewhere.
     func routes() -> some View {
         navigationDestination(for: Route.self) { RouteView(route: $0) }
     }
 }
 
-extension EnvironmentValues {
-    /// The zone the library reads, from `Preferences.zone`. `@Records(in:)` cannot read it from here, since a query
-    /// is made in `init`, so views pass it into the queries they make.
-    @Entry var zone: String = Local.defaultZone
-}
-
 private struct RouteView: View {
-    @Environment(\.zone) private var zone
     let route: Route
 
     var body: some View {
         switch route {
-        case .artist(let id): RecordDestination(Artist.self, id: id, in: zone) { ArtistDetail(artist: $0) }
-        case .album(let id): RecordDestination(Album.self, id: id, in: zone) { AlbumDetail(album: $0) }
-        case .track(let id): RecordDestination(Track.self, id: id, in: zone) { TrackDetail(track: $0, zone: zone) }
-        case .playlist(let id): RecordDestination(Playlist.self, id: id, in: zone) { PlaylistDetail(playlist: $0) }
-        case .customer(let id): RecordDestination(Customer.self, id: id, in: zone) { CustomerDetail(customer: $0, zone: zone) }
-        case .employee(let id): RecordDestination(Employee.self, id: id, in: zone) { EmployeeDetail(employee: $0, zone: zone) }
-        case .invoice(let id): RecordDestination(Invoice.self, id: id, in: zone) { InvoiceDetail(invoice: $0) }
+        case .artist(let id): RecordDestination(value: Record(Artist.self, id: id)) { ArtistDetail(artist: $0) }
+        case .album(let id): RecordDestination(value: Record(Album.self, id: id)) { AlbumDetail(album: $0) }
+        case .track(let id): RecordDestination(value: Record(Track.self, id: id)) { TrackDetail(track: $0) }
+        case .playlist(let id): RecordDestination(value: Record(Playlist.self, id: id)) { PlaylistDetail(playlist: $0) }
+        case .customer(let id): RecordDestination(value: Record(Customer.self, id: id)) { CustomerDetail(customer: $0) }
+        case .employee(let id): RecordDestination(value: Record(Employee.self, id: id)) { EmployeeDetail(employee: $0) }
+        case .invoice(let id): RecordDestination(value: Record(Invoice.self, id: id)) { InvoiceDetail(invoice: $0) }
         }
     }
 }
 
-/// One value found by id in the current zone, handed to `content` as a `Binding` that drafts each edit.
+/// One value found by id in the environment's zone, handed to `content` as a `Binding` that drafts each edit, or
+/// "Deleted" once it is gone. Its memberwise initializer takes the `Record`.
 struct RecordDestination<Value: Codable & Identifiable, Content: View>: View where Value.ID: Codable & Sendable {
-    @Records private var found: [Value]
-    private let content: (Binding<Value>) -> Content
-
-    init(_ type: Value.Type, id: Value.ID, in zone: String, @ViewBuilder content: @escaping (Binding<Value>) -> Content) {
-        _found = Records(where: #Predicate { $0.id == id }, in: zone)
-        self.content = content
-    }
+    @Record var value: Value?
+    @ViewBuilder let content: (Binding<Value>) -> Content
 
     var body: some View {
-        // `Records.Collection` hands out bindings only through `ForEach`, so a single value goes through one too.
-        ForEach($found) { content($0) }
-        if found.isEmpty { ContentUnavailableView("Deleted", systemImage: "trash") }
+        if let binding = Binding($value) {
+            content(binding)
+        } else {
+            ContentUnavailableView("Deleted", systemImage: "trash")
+        }
     }
 }

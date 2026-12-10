@@ -3,15 +3,9 @@ import SwiftUI
 
 struct PlaylistList: View {
     @Environment(AppDatabase.Context.self) private var context
-    @Records private var playlists: [Playlist]
-    @Records private var moods: [Mood]
-    private let zone: String
-
-    init(zone: String) {
-        _playlists = Records(sortBy: [SortDescriptor(\.name)], in: zone)
-        _moods = Records(sortBy: [SortDescriptor(\.name)], in: zone)
-        self.zone = zone
-    }
+    @Environment(\.databaseZone) private var zone
+    @Records(sortBy: [SortDescriptor(\.name)]) private var playlists: [Playlist]
+    @Records(sortBy: [SortDescriptor(\.name)]) private var moods: [Mood]
 
     var body: some View {
         List {
@@ -38,7 +32,6 @@ struct PlaylistList: View {
 }
 
 struct PlaylistDetail: View {
-    @Environment(\.zone) private var zone
     @Binding var playlist: Playlist
     @Referenced private var tracks: [Track]
     @Referenced private var moods: [Mood]
@@ -75,7 +68,7 @@ struct PlaylistDetail: View {
         }
         .navigationTitle(playlist.name)
         .sheet(isPresented: $isAddingTracks) {
-            NavigationStack { TrackPicker(tracks: $tracks, zone: zone) }
+            NavigationStack { TrackPicker(tracks: $tracks) }
         }
     }
 }
@@ -84,11 +77,11 @@ struct PlaylistDetail: View {
 private struct TrackPicker: View {
     @Environment(\.dismiss) private var dismiss
     let tracks: References<Track>.Collection
-    let zone: String
     @State private var search: String = ""
 
     var body: some View {
-        Results(search: search, tracks: tracks, zone: zone)
+        // The sheet inherits the zone, so its query reads the playlist's zone without being told.
+        Results(search: search, tracks: tracks)
             .id(search)
             .searchable(text: $search)
             .navigationTitle("Add Tracks")
@@ -99,9 +92,9 @@ private struct TrackPicker: View {
         @Records private var found: [Track]
         let tracks: References<Track>.Collection
 
-        init(search: String, tracks: References<Track>.Collection, zone: String) {
+        init(search: String, tracks: References<Track>.Collection) {
             let predicate: Predicate<Track>? = search.isEmpty ? nil : #Predicate { $0.name.localizedStandardContains(search) }
-            _found = Records(where: predicate, sortBy: [SortDescriptor(\.name)], batchSize: 50, in: zone)
+            _found = Records(where: predicate, sortBy: [SortDescriptor(\.name)], batchSize: 50)
             self.tracks = tracks
         }
 

@@ -4,13 +4,12 @@ import SwiftUI
 struct StoreView: View {
     enum Section: String, CaseIterable { case customers = "Customers", employees = "Employees" }
     @State private var section: Section = .customers
-    let zone: String
 
     var body: some View {
         Group {
             switch section {
-            case .customers: CustomerList(zone: zone)
-            case .employees: OrgChart(zone: zone)
+            case .customers: CustomerList()
+            case .employees: OrgChart()
             }
         }
         .navigationTitle(section.rawValue)
@@ -26,11 +25,7 @@ struct StoreView: View {
 // MARK: Customers
 
 private struct CustomerList: View {
-    @Records private var customers: [Customer]
-
-    init(zone: String) {
-        _customers = Records(sortBy: [SortDescriptor(\.lastName), SortDescriptor(\.firstName)], batchSize: 30, in: zone)
-    }
+    @Records(sortBy: [SortDescriptor(\.lastName), SortDescriptor(\.firstName)], batchSize: 30) private var customers: [Customer]
 
     var body: some View {
         List {
@@ -57,12 +52,12 @@ struct CustomerDetail: View {
     @Referenced private var invoices: [Invoice]
     @Records private var employees: [Employee]
 
-    init(customer: Binding<Customer>, zone: String) {
+    init(customer: Binding<Customer>) {
         _customer = customer
         _supportRep = Referenced(customer.wrappedValue.supportRep)
         _card = Referenced(customer.wrappedValue.card)
         _invoices = Referenced(customer.wrappedValue.invoices)
-        _employees = Records(where: #Predicate { $0.title.localizedStandardContains("Sales") }, sortBy: [SortDescriptor(\.lastName)], in: zone)
+        _employees = Records(where: #Predicate { $0.title.localizedStandardContains("Sales") }, sortBy: [SortDescriptor(\.lastName)])
     }
 
     var body: some View {
@@ -175,12 +170,8 @@ private struct InvoiceLineRow: View {
 
 /// The org chart: a one-to-many relationship from `Employee` to itself.
 private struct OrgChart: View {
-    @Records private var tops: [Employee]
-
-    init(zone: String) {
-        // A predicate on a reference: employees who report to nobody.
-        _tops = Records(where: #Predicate { $0.manager.isEmpty }, sortBy: [SortDescriptor(\.lastName)], in: zone)
-    }
+    // A predicate on a reference: employees who report to nobody.
+    @Records(where: #Predicate { $0.manager.isEmpty }, sortBy: [SortDescriptor(\.lastName)]) private var tops: [Employee]
 
     var body: some View {
         List(tops) { EmployeeNode(employee: $0) }
@@ -222,11 +213,11 @@ struct EmployeeDetail: View {
     @Referenced private var customers: [Customer]
     @Records private var everyone: [Employee]
 
-    init(employee: Binding<Employee>, zone: String) {
+    init(employee: Binding<Employee>) {
         _employee = employee
         _manager = Referenced(employee.wrappedValue.manager)
         _customers = Referenced(employee.wrappedValue.customers)
-        _everyone = Records(sortBy: [SortDescriptor(\.lastName)], in: zone)
+        _everyone = Records(sortBy: [SortDescriptor(\.lastName)])
     }
 
     var body: some View {
