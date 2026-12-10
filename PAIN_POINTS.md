@@ -14,11 +14,12 @@ changes that would answer them. Jonathan's notes from the first review are kept 
 | E. Writing | **Resolved.** Integer and `Date` ids documented as an app's own choice. The seed now writes references with `batch.insert(id:into:at:in:)` and keeps no dictionaries. 17 and 18 left as they are. | database #46 |
 | F. Docs | **Resolved**, except 22 (Linux type-check), which stays a CI job on macOS. | database #44, #46 |
 
-Still open:
-- **5.** Context reference calls take no zone (they use the holder's zone). Copying an album to another zone copies
-  the value only, which the Library page now says outright.
-- **6.** Context `insert(_:into:at:)` and `remove(_:from:at:)` require `Source: Sendable`, batch calls do not.
-- **10.** A reference of a reference (invoice line, then its track) needs a nested view with its own `@Referenced`.
+Closed after review:
+- **5.** By design. Context reference calls write in the holder's zone, so a fetched value can't make a cross-zone
+  reference. Copying a value with everything under it to a shared zone becomes its own call with swift-record sharing.
+- **6.** Fixed in database #47: context reference calls no longer require `Source: Sendable`.
+- **10.** No library change. One view per reference hop, or `context.fetch(line.track)` for a read-only hop.
+  `InvoiceLineRow` is now one view.
 
 ## A. One server, and `Local` has one zone
 

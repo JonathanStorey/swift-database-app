@@ -131,7 +131,7 @@ struct InvoiceDetail: View {
             }
             Section("Lines") {
                 // Each row reads one element reference alone.
-                ForEach(invoice.lines) { InvoiceLineRow(line: $0) }
+                ForEach(lines) { InvoiceLineRow(line: $0) }
                 LabeledContent("Total", value: lines.map(\.total).reduce(Decimal.zero, +), format: .currency(code: "USD"))
             }
         }
@@ -139,30 +139,18 @@ struct InvoiceDetail: View {
     }
 }
 
+/// One line of an invoice, with the track it sold: one view for the one reference hop past the invoice's lines.
 private struct InvoiceLineRow: View {
-    @Referenced private var line: InvoiceLine?
+    let line: InvoiceLine
+    @Referenced private var track: Track?
 
-    init(line: Reference<InvoiceLine>) {
-        _line = Referenced(line)
+    init(line: InvoiceLine) {
+        self.line = line
+        _track = Referenced(line.track)
     }
 
     var body: some View {
-        if let line { LineContent(line: line) }
-    }
-
-    /// The line's one-sided reference to the track it sold, read once the line itself has been read.
-    private struct LineContent: View {
-        let line: InvoiceLine
-        @Referenced private var track: Track?
-
-        init(line: InvoiceLine) {
-            self.line = line
-            _track = Referenced(line.track)
-        }
-
-        var body: some View {
-            LabeledContent(track?.name ?? "Deleted Track", value: line.total, format: .currency(code: "USD"))
-        }
+        LabeledContent(track?.name ?? "Deleted Track", value: line.total, format: .currency(code: "USD"))
     }
 }
 
