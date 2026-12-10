@@ -17,7 +17,8 @@ jobs:
       - run: |
           status=0
           xcodebuild build -project ChinookRecords.xcodeproj -scheme ChinookRecords \
-            -destination 'generic/platform=iOS Simulator' -skipMacroValidation -skipPackagePluginValidation > build.log 2>&1 || status=$?
+            -destination 'generic/platform=iOS Simulator' -skipMacroValidation -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || status=$?
           # Errors first, as the last lines of a long build rarely hold them.
           grep -A4 " error: " build.log | head -200 || true
           tail -40 build.log
