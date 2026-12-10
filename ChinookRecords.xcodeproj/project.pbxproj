@@ -1,0 +1,437 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0C107DE89B338E76BF2F4987 /* Playlists.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745E4B88AD5FB4D7E8262831 /* Playlists.swift */; };
+		35C1DCB1C8004D7F2A69D9FC /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6A9790C1A043B9C86D17A6 /* Library.swift */; };
+		3991A61C3080DD264811DDFE /* Values.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7722621C0464D9BAD7F85714 /* Values.swift */; };
+		4E1C8D37E749376254DC1BB8 /* TrackDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D02EA068354427198E314C9 /* TrackDetail.swift */; };
+		4E98E20C971D591F80E42C60 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA3E7CB986C96794A9A0FAD /* Route.swift */; };
+		6B260EB564CD340EA051E7BB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52AF6628BC92BA245C6A685E /* RootView.swift */; };
+		80DE05318C9718120B065D71 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCC53A7B26141D65BB9159D7 /* Catalog.swift */; };
+		81C111191A07CB3A660B36FB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC4E4394C9FDE68CA2913C74 /* SettingsView.swift */; };
+		848AAAA195D3EE1B6E116232 /* StoreViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525790D18ED9BD372FC11369 /* StoreViews.swift */; };
+		8D85937C30CE3C8EE80A0ED4 /* Database+Chinook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B22E3B985D2B3B45308B52F /* Database+Chinook.swift */; };
+		8E80622F5DA02EB5879B9234 /* Chinook.json in Resources */ = {isa = PBXBuildFile; fileRef = CBBF2F850C2B8EB341FB4E4F /* Chinook.json */; };
+		C2A989AB3712A322211BAE65 /* ChinookRecordsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C934167D9291F3D60B976960 /* ChinookRecordsApp.swift */; };
+		C4D6420523337D8A8FB936EC /* Context+Chinook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54F412D8A6767F3711A7EB62 /* Context+Chinook.swift */; };
+		CD2D677DF553AFAE03DFEF2B /* SwiftDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 06CB7E276EEE8B9891EC3A36 /* SwiftDatabase */; };
+		E13A79346C73D167DCDDEAE0 /* PlaylistViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49A58D3E1DE8A8AA2912265E /* PlaylistViews.swift */; };
+		F923F4E947A20DB7706454B3 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3B2F9D8BE19E6ADDB2970E /* Store.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2D02EA068354427198E314C9 /* TrackDetail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDetail.swift; sourceTree = "<group>"; };
+		3B22E3B985D2B3B45308B52F /* Database+Chinook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Database+Chinook.swift"; sourceTree = "<group>"; };
+		49A58D3E1DE8A8AA2912265E /* PlaylistViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistViews.swift; sourceTree = "<group>"; };
+		4B6A9790C1A043B9C86D17A6 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		525790D18ED9BD372FC11369 /* StoreViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreViews.swift; sourceTree = "<group>"; };
+		52AF6628BC92BA245C6A685E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		54F412D8A6767F3711A7EB62 /* Context+Chinook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Context+Chinook.swift"; sourceTree = "<group>"; };
+		745E4B88AD5FB4D7E8262831 /* Playlists.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlists.swift; sourceTree = "<group>"; };
+		76C4CBFA05E3CEAB870E7DD6 /* ChinookRecords.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChinookRecords.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7722621C0464D9BAD7F85714 /* Values.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Values.swift; sourceTree = "<group>"; };
+		9C3B2F9D8BE19E6ADDB2970E /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		BAA3E7CB986C96794A9A0FAD /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
+		C934167D9291F3D60B976960 /* ChinookRecordsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinookRecordsApp.swift; sourceTree = "<group>"; };
+		CBBF2F850C2B8EB341FB4E4F /* Chinook.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Chinook.json; sourceTree = "<group>"; };
+		DCC53A7B26141D65BB9159D7 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		FC4E4394C9FDE68CA2913C74 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E5CBED222407FEDE7113BF2D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD2D677DF553AFAE03DFEF2B /* SwiftDatabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		181EAABA95DF9121EA442F7C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4B6A9790C1A043B9C86D17A6 /* Library.swift */,
+				49A58D3E1DE8A8AA2912265E /* PlaylistViews.swift */,
+				52AF6628BC92BA245C6A685E /* RootView.swift */,
+				BAA3E7CB986C96794A9A0FAD /* Route.swift */,
+				FC4E4394C9FDE68CA2913C74 /* SettingsView.swift */,
+				525790D18ED9BD372FC11369 /* StoreViews.swift */,
+				2D02EA068354427198E314C9 /* TrackDetail.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		20BD91B0FDCAC16F6B81C01E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DCC53A7B26141D65BB9159D7 /* Catalog.swift */,
+				745E4B88AD5FB4D7E8262831 /* Playlists.swift */,
+				9C3B2F9D8BE19E6ADDB2970E /* Store.swift */,
+				7722621C0464D9BAD7F85714 /* Values.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6EB067D7D9340C76289EAF4C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CBBF2F850C2B8EB341FB4E4F /* Chinook.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		870E8A78D1F7B416D85686D2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				76C4CBFA05E3CEAB870E7DD6 /* ChinookRecords.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AEA865E4101D2FCD588540DB /* ChinookRecords */ = {
+			isa = PBXGroup;
+			children = (
+				E36D3D2127A137F1835C655C /* App */,
+				AF3849222C6EAF4712510083 /* Extensions */,
+				20BD91B0FDCAC16F6B81C01E /* Models */,
+				6EB067D7D9340C76289EAF4C /* Resources */,
+				181EAABA95DF9121EA442F7C /* Views */,
+			);
+			path = ChinookRecords;
+			sourceTree = "<group>";
+		};
+		AF3849222C6EAF4712510083 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				54F412D8A6767F3711A7EB62 /* Context+Chinook.swift */,
+				3B22E3B985D2B3B45308B52F /* Database+Chinook.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		CF2C9B45D8DD45E0DC55EBE5 = {
+			isa = PBXGroup;
+			children = (
+				AEA865E4101D2FCD588540DB /* ChinookRecords */,
+				870E8A78D1F7B416D85686D2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E36D3D2127A137F1835C655C /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C934167D9291F3D60B976960 /* ChinookRecordsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7CF6CA10B026986BB5E00147 /* ChinookRecords */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 32925442F37456E845AD6D3D /* Build configuration list for PBXNativeTarget "ChinookRecords" */;
+			buildPhases = (
+				C108AE952F7E25030063174A /* Sources */,
+				DDDF92E13FCD8D6E41E5335D /* Resources */,
+				E5CBED222407FEDE7113BF2D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChinookRecords;
+			packageProductDependencies = (
+				06CB7E276EEE8B9891EC3A36 /* SwiftDatabase */,
+			);
+			productName = ChinookRecords;
+			productReference = 76C4CBFA05E3CEAB870E7DD6 /* ChinookRecords.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2BA5DC71514AB5AA3904536 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = D13F555B70266E0ABF2DDFA7 /* Build configuration list for PBXProject "ChinookRecords" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CF2C9B45D8DD45E0DC55EBE5;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BA5D1ECC5DD5205BD9F6577D /* XCRemoteSwiftPackageReference "swift-database" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 870E8A78D1F7B416D85686D2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7CF6CA10B026986BB5E00147 /* ChinookRecords */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DDDF92E13FCD8D6E41E5335D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E80622F5DA02EB5879B9234 /* Chinook.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C108AE952F7E25030063174A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80DE05318C9718120B065D71 /* Catalog.swift in Sources */,
+				C2A989AB3712A322211BAE65 /* ChinookRecordsApp.swift in Sources */,
+				C4D6420523337D8A8FB936EC /* Context+Chinook.swift in Sources */,
+				8D85937C30CE3C8EE80A0ED4 /* Database+Chinook.swift in Sources */,
+				35C1DCB1C8004D7F2A69D9FC /* Library.swift in Sources */,
+				E13A79346C73D167DCDDEAE0 /* PlaylistViews.swift in Sources */,
+				0C107DE89B338E76BF2F4987 /* Playlists.swift in Sources */,
+				6B260EB564CD340EA051E7BB /* RootView.swift in Sources */,
+				4E98E20C971D591F80E42C60 /* Route.swift in Sources */,
+				81C111191A07CB3A660B36FB /* SettingsView.swift in Sources */,
+				F923F4E947A20DB7706454B3 /* Store.swift in Sources */,
+				848AAAA195D3EE1B6E116232 /* StoreViews.swift in Sources */,
+				4E1C8D37E749376254DC1BB8 /* TrackDetail.swift in Sources */,
+				3991A61C3080DD264811DDFE /* Values.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		057D0BC731A12F83E7F93F30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES;
+				SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		1103DEAA823242D3D125413B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Chinook Records";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanstorey.ChinookRecords;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AD607852F19E573B0C29254C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES;
+				SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		FA93EDA1430B0E7AD3812C19 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Chinook Records";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jonathanstorey.ChinookRecords;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		32925442F37456E845AD6D3D /* Build configuration list for PBXNativeTarget "ChinookRecords" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA93EDA1430B0E7AD3812C19 /* Debug */,
+				1103DEAA823242D3D125413B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D13F555B70266E0ABF2DDFA7 /* Build configuration list for PBXProject "ChinookRecords" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD607852F19E573B0C29254C /* Debug */,
+				057D0BC731A12F83E7F93F30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BA5D1ECC5DD5205BD9F6577D /* XCRemoteSwiftPackageReference "swift-database" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/JonathanStorey/swift-database";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06CB7E276EEE8B9891EC3A36 /* SwiftDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BA5D1ECC5DD5205BD9F6577D /* XCRemoteSwiftPackageReference "swift-database" */;
+			productName = SwiftDatabase;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F2BA5DC71514AB5AA3904536 /* Project object */;
+}
