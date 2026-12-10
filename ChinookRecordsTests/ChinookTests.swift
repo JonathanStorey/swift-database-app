@@ -14,9 +14,10 @@ struct ChinookTests {
     let context: AppDatabase.Context
 
     init() throws {
-        database = try AppDatabase(for: .chinook, file: nil)
+        let database: AppDatabase = try AppDatabase(for: .chinook, file: nil)
         let elapsed: Duration = try ContinuousClock().measure { try database.seedChinook() }
         print("Seeded Chinook in \(elapsed.formatted(.units(allowed: [.milliseconds])))")
+        self.database = database
         context = AppDatabase.Context(database)
     }
 
