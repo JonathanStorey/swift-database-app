@@ -94,7 +94,7 @@ struct AlbumDetail: View {
     @Referenced private var artist: Artist?
     @Referenced private var tracks: [Track]
     @DataStorage("preferences") private var preferences = Preferences()
-    @State private var copied: String?
+    @State private var copied: Zone?
 
     init(album: Binding<Album>) {
         _album = album
@@ -125,7 +125,7 @@ struct AlbumDetail: View {
                 // A value fetched in one zone goes to another with `insert(_:in:)`. References never cross zones,
                 // so the copy arrives without its artist or tracks.
                 ForEach(preferences.zones.filter { $0 != zone }, id: \.self) { other in
-                    Button("Copy to \(other)") {
+                    Button("Copy to \(other.name)") {
                         context.insert(album, in: other)
                         copied = other
                     }
@@ -133,7 +133,7 @@ struct AlbumDetail: View {
             }
         }
         .navigationTitle(album.title)
-        .alert("Copied to \(copied ?? "")", isPresented: Binding(get: { copied != nil }, set: { if !$0 { copied = nil } })) {}
+        .alert("Copied to \(copied?.name ?? "")", isPresented: Binding(get: { copied != nil }, set: { if !$0 { copied = nil } })) {}
     }
 }
 
