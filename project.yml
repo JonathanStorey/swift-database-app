@@ -30,3 +30,22 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         CODE_SIGNING_ALLOWED: NO
+  ChinookRecordsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ChinookRecordsTests]
+    # Hosted by the app, so the tests read its bundled Chinook.json and link SwiftDatabase through it.
+    dependencies:
+      - target: ChinookRecords
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  ChinookRecords:
+    build:
+      targets:
+        ChinookRecords: all
+        ChinookRecordsTests: [test]
+    test:
+      targets: [ChinookRecordsTests]

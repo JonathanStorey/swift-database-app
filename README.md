@@ -6,6 +6,10 @@ playlists, 59 customers, 412 invoices and 2,240 invoice lines, related by about 
 
 `xcodegen generate`, then open `ChinookRecords.xcodeproj`. iOS 26, Xcode 26.4 or later.
 
+⌘U runs `ChinookRecordsTests`: the seed checked against Chinook's row and reference counts, the queries the views
+run, and timings for the seed, a sorted fetch of every track and a reference read per invoice line, printed in the
+test log. CI runs them on an iPhone simulator.
+
 ## What it exercises
 
 | Feature | Where |
@@ -19,18 +23,17 @@ playlists, 59 customers, 412 invoices and 2,240 invoice lines, related by about 
 | Self-answering many-to-many | `Track.similar` |
 | One-sided to-one | `Track.mediaType`, `InvoiceLine.track` |
 | `@Asset` | `Artist.portrait`, `Album.cover` |
-| `@Transient` | `Track.lastPlayed` |
 | `@Indexed` | names, titles, `Track.unitPrice`, `Invoice.date`, `Customer.email` |
 | `Mergeable` | `PlayCount` (plays, loyalty points add across devices) |
 | `JSONDefaultable` | `Rating` |
 | `@Records` with batches, search, insert, delete | every list |
-| `@Referenced` lists, to-one pickers, element references | detail views, `InvoiceLineRow` |
+| `@Referenced` lists, to-one pickers | detail views, `InvoiceLineRow` |
+| `@Record` by id, `databaseZone(_:)` | `RecordDestination` for every route, `RootView` |
 | `@DataStorage`, per app and per zone | `Preferences`, `ZoneSettings` |
 | Zones | Settings › Zones: add, seed, rename, delete; Album › Copy to Zone |
 | Context save, rollback, undo, autosave, `hasChanges` | Settings › Edits |
 | `tag(of:)`, `isPending`, `failure(of:)` | `SyncStatus` on tracks and customers |
-| Batch `update`, `insert`, background transactions | seeding, Settings › Batch Operations |
+| Batch `update`, `insert(id:into:at:)`, background transactions | seeding, Settings › Batch Operations |
 | `database.observe` | Settings › Activity |
-| Server picker | Settings › Sync (only `Local` today; see `AppDatabase`) |
 
 [PAIN_POINTS.md](PAIN_POINTS.md) records every friction found in swift-database while building it.
