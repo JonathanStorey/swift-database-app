@@ -1,4 +1,5 @@
-# Generate the Xcode project with `xcodegen generate` (brew install xcodegen). The .xcodeproj is not committed.
+# The source of ChinookRecords.xcodeproj: after a change here, run `xcodegen generate` (brew install xcodegen) and
+# commit the project with it.
 name: ChinookRecords
 options:
   bundleIdPrefix: com.jonathanstorey

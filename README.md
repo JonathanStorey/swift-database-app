@@ -4,7 +4,9 @@ An iOS app that stress tests [swift-database](https://github.com/JonathanStorey/
 [Chinook](https://github.com/lerocha/chinook-database) sample database: 275 artists, 347 albums, 3,503 tracks, 18
 playlists, 59 customers, 412 invoices and 2,240 invoice lines, related by about 18,000 references.
 
-`xcodegen generate`, then open `ChinookRecords.xcodeproj`. iOS 26, Xcode 26.4 or later.
+Open `ChinookRecords.xcodeproj`. iOS 26, Xcode 26.4 or later. The project is generated from `project.yml` by
+[XcodeGen](https://github.com/yonaskolb/XcodeGen): after changing `project.yml`, run `xcodegen generate` and commit
+the project with it.
 
 ⌘U runs `ChinookRecordsTests`: the seed checked against Chinook's row and reference counts, the queries the views
 run, and timings for the seed, a sorted fetch of every track and a reference read per invoice line, printed in the
