@@ -106,3 +106,22 @@ initializer, since internal storage would appear as an initializer parameter.
 21. **No `@Encrypted`.** **Jonathan:** Scrub `@Encrypted` from Database.
     **Answer:** swift-database has none left. The only match is a test comment about CloudKit's encrypted data reset.
 22. **The app cannot be type-checked on Linux**, so it relies on macOS CI.
+
+## G. Port to `@References` and `@Reference` (December 14)
+
+Database PR 63 retired `@Referenced` and the id-carrying `Reference`/`References` types. Each model property is now
+`@References var tracks: [Track]` or `@Reference var album: Album?`, a view takes `_tracks = playlist.$tracks`, and
+writes use `$tracks.insert(_:)`, `$tracks.remove(_:)` and `at: \Album.$tracks`.
+
+23. **`onDelete` had nothing to call.** `@Referenced`'s list had `remove(atOffsets:)`.
+    **Fixed in database PR 63:** `References.remove(atOffsets:)`.
+24. **A count in a list row now loads every target.** `artist.albums.count`, `customer.invoices.count`,
+    `playlist.tracks.count` and `mood.playlists.count` were free while a fetched value carried ids. A model now holds
+    none, so each row reads `(try? context.fetch(artist.$albums).count) ?? 0`, which decodes every album to count
+    them. A playlist row decodes up to 3,290 tracks.
+    **Proposal:** `context.count(artist.$albums) -> Int`, one indexed `COUNT` on the references table that observes
+    only that property's references, as `count(_:where:)` is to `fetch(_:where:)`.
+25. **Editing a to-one target takes the binding.** `$card.binding.wrappedValue = edited` drafts the edit, since
+    `$card.insert(edited)` returns `false` for the card it already holds. Works, reads long.
+26. **Pickers bind `$genre.binding`, not `$genre`.** One word more than `@Referenced` took, and the same as the docs.
+

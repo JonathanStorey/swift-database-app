@@ -29,7 +29,7 @@ test log. CI runs them on an iPhone simulator.
 | `Mergeable` | `PlayCount` (plays, loyalty points add across devices) |
 | `JSONDefaultable` | `Rating` |
 | `@Records` with batches, search, insert, delete | every list |
-| `@Referenced` lists, to-one pickers | detail views, `InvoiceLineRow` |
+| `@References` lists, `@Reference` pickers (`$x.binding`) | detail views, `InvoiceLineRow` |
 | `@Record` by id, `databaseZone(_:)` | `RecordDestination` for every route, `RootView` |
 | `@DataStorage`, per app and per zone | `Preferences`, `ZoneSettings` |
 | Zones | Settings › Zones: add, seed, rename, delete; Album › Copy to Zone |

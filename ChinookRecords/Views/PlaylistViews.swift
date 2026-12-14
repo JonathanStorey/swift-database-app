@@ -12,14 +12,15 @@ struct PlaylistList: View {
             Section {
                 ForEach($playlists) { $playlist in
                     NavigationLink(value: Route.playlist(playlist.id)) {
-                        LabeledContent(playlist.name, value: "\(playlist.tracks.count)")
+                        // A model holds no references, so the count is read through the context.
+                        LabeledContent(playlist.name, value: "\((try? context.fetch(playlist.$tracks).count) ?? 0)")
                     }
                 }
                 .onDelete { try? $playlists.delete(atOffsets: $0) }
             }
             // Moods are deleted with the last playlist holding them (`.deleteOrphans`), which this section shows.
             Section("Moods in Use") {
-                ForEach(moods) { mood in LabeledContent(mood.name, value: "\(mood.playlists.count) playlists") }
+                ForEach(moods) { mood in LabeledContent(mood.name, value: "\((try? context.fetch(mood.$playlists).count) ?? 0) playlists") }
             }
         }
         .navigationTitle("Playlists")
@@ -33,15 +34,15 @@ struct PlaylistList: View {
 
 struct PlaylistDetail: View {
     @Binding var playlist: Playlist
-    @Referenced private var tracks: [Track]
-    @Referenced private var moods: [Mood]
+    @References private var tracks: [Track]
+    @References private var moods: [Mood]
     @State private var newMood: String = ""
     @State private var isAddingTracks: Bool = false
 
     init(playlist: Binding<Playlist>) {
         _playlist = playlist
-        _tracks = Referenced(playlist.wrappedValue.tracks)
-        _moods = Referenced(playlist.wrappedValue.moods)
+        _tracks = playlist.wrappedValue.$tracks
+        _moods = playlist.wrappedValue.$moods
     }
 
     var body: some View {
@@ -52,17 +53,17 @@ struct PlaylistDetail: View {
             }
             Section("Moods") {
                 ForEach(moods) { Text($0.name) }
-                    .onDelete { try? $moods.remove(atOffsets: $0) }
+                    .onDelete { $moods.remove(atOffsets: $0) }
                 TextField("Add Mood", text: $newMood)
                     .onSubmit {
                         // Mood's id is its lowercased name, so "Chill" here and on another playlist is one mood.
-                        if !newMood.isEmpty { $moods.append(Mood(name: newMood)) }
+                        if !newMood.isEmpty { $moods.insert(Mood(name: newMood)) }
                         newMood = ""
                     }
             }
             Section("\(tracks.count) Tracks") {
                 ForEach(tracks) { track in NavigationLink(track.name, value: Route.track(track.id)) }
-                    .onDelete { try? $tracks.remove(atOffsets: $0) }
+                    .onDelete { $tracks.remove(atOffsets: $0) }
                 Button("Add Tracks", systemImage: "plus") { isAddingTracks = true }
             }
         }
@@ -73,10 +74,10 @@ struct PlaylistDetail: View {
     }
 }
 
-/// Searches every track and adds the chosen ones to a playlist through its `@Referenced` list.
+/// Searches every track and adds the chosen ones to a playlist through its `$tracks`, which stays live in the sheet.
 private struct TrackPicker: View {
     @Environment(\.dismiss) private var dismiss
-    let tracks: References<Track>.Collection
+    let tracks: References<Track>
     @State private var search: String = ""
 
     var body: some View {
@@ -90,9 +91,9 @@ private struct TrackPicker: View {
 
     private struct Results: View {
         @Records private var found: [Track]
-        let tracks: References<Track>.Collection
+        let tracks: References<Track>
 
-        init(search: String, tracks: References<Track>.Collection) {
+        init(search: String, tracks: References<Track>) {
             let predicate: Predicate<Track>? = search.isEmpty ? nil : #Predicate { $0.name.localizedStandardContains(search) }
             _found = Records(where: predicate, sortBy: [SortDescriptor(\.name)], batchSize: 50)
             self.tracks = tracks
@@ -101,7 +102,7 @@ private struct TrackPicker: View {
         var body: some View {
             List(found) { track in
                 let isAdded: Bool = tracks.contains { $0.id == track.id }
-                Button { if !isAdded { tracks.append(track) } } label: {
+                Button { if !isAdded { tracks.insert(track) } } label: {
                     Label(track.name, systemImage: isAdded ? "checkmark.circle.fill" : "plus.circle")
                 }
                 .onAppear { if track.id == found.last?.id { $found.loadMore() } }
