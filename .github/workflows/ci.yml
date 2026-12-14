@@ -16,10 +16,15 @@ jobs:
           swift --version
       - run: |
           status=0
-          xcodebuild build -project ChinookRecords.xcodeproj -scheme ChinookRecords \
-            -destination 'generic/platform=iOS Simulator' -skipMacroValidation -skipPackagePluginValidation > build.log 2>&1 || status=$?
+          # The first available iPhone simulator, since runner images change which ones they carry.
+          device="$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+' | sed 's/ *$//')"
+          echo "Testing on $device"
+          xcodebuild test -project ChinookRecords.xcodeproj -scheme ChinookRecords \
+            -destination "platform=iOS Simulator,name=$device" -skipMacroValidation -skipPackagePluginValidation > build.log 2>&1 || status=$?
           # Errors first, as the last lines of a long build rarely hold them.
           grep -A4 " error: " build.log | head -200 || true
+          # Swift Testing's results and the timings the tests print.
+          grep -E "^(✔|✘|􀟈|􁁛|􀢄)|Test run|Seeded|sorted by name|invoice lines:|recorded an issue" build.log | head -100 || true
           tail -40 build.log
           exit $status
         shell: bash

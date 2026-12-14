@@ -31,7 +31,7 @@ private struct ArtistResults: View {
         List {
             ForEach(artists) { artist in
                 NavigationLink(value: Route.artist(artist.id)) {
-                    LabeledContent(artist.name, value: "\(artist.albums.count) albums")
+                    LabeledContent(artist.name, value: "\((try? context.fetch(artist.$albums).count) ?? 0) albums")
                 }
                 .onAppear { if artist.id == artists.last?.id { $artists.loadMore() } }
             }
@@ -55,11 +55,11 @@ struct ArtistDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
     @Binding var artist: Artist
-    @Referenced private var albums: [Album]
+    @References private var albums: [Album]
 
     init(artist: Binding<Artist>) {
         _artist = artist
-        _albums = Referenced(artist.wrappedValue.albums)
+        _albums = artist.wrappedValue.$albums
     }
 
     var body: some View {
@@ -77,7 +77,7 @@ struct ArtistDetail: View {
                     try? $albums.remove(atOffsets: offsets)
                 }
                 Button("Add Album", systemImage: "plus") {
-                    $albums.append(Album(id: context.nextID(of: Album.self, in: zone), title: "Untitled"))
+                    $albums.insert(Album(id: context.nextID(of: Album.self, in: zone), title: "Untitled"))
                 }
             }
         }
@@ -91,15 +91,15 @@ struct AlbumDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
     @Binding var album: Album
-    @Referenced private var artist: Artist?
-    @Referenced private var tracks: [Track]
+    @Reference private var artist: Artist?
+    @References private var tracks: [Track]
     @DataStorage("preferences") private var preferences = Preferences()
     @State private var copied: Zone?
 
     init(album: Binding<Album>) {
         _album = album
-        _artist = Referenced(album.wrappedValue.artist)
-        _tracks = Referenced(album.wrappedValue.tracks)
+        _artist = album.wrappedValue.$artist
+        _tracks = album.wrappedValue.$tracks
     }
 
     var body: some View {
@@ -118,7 +118,7 @@ struct AlbumDetail: View {
                 }
                 .onDelete { offsets in try? $tracks.remove(atOffsets: offsets) }
                 Button("Add Track", systemImage: "plus") {
-                    $tracks.append(Track(id: context.nextID(of: Track.self, in: zone), name: "New Track"))
+                    $tracks.insert(Track(id: context.nextID(of: Track.self, in: zone), name: "New Track"))
                 }
             }
             Section("Copy to Zone") {

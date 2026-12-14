@@ -5,22 +5,22 @@ struct TrackDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
     @Binding var track: Track
-    @Referenced private var album: Album?
-    @Referenced private var genre: Genre?
-    @Referenced private var mediaType: MediaType?
-    @Referenced private var playlists: [Playlist]
-    @Referenced private var similar: [Track]
+    @Reference private var album: Album?
+    @Reference private var genre: Genre?
+    @Reference private var mediaType: MediaType?
+    @References private var playlists: [Playlist]
+    @References private var similar: [Track]
     @Records private var genres: [Genre]
     @Records private var allPlaylists: [Playlist]
 
     init(track: Binding<Track>) {
         _track = track
         let value: Track = track.wrappedValue
-        _album = Referenced(value.album)
-        _genre = Referenced(value.genre)
-        _mediaType = Referenced(value.mediaType)
-        _playlists = Referenced(value.playlists)
-        _similar = Referenced(value.similar)
+        _album = value.$album
+        _genre = value.$genre
+        _mediaType = value.$mediaType
+        _playlists = value.$playlists
+        _similar = value.$similar
         // Both read the environment's zone as the view updates, though they are made here in `init`.
         _genres = Records(sortBy: [SortDescriptor(\.name)])
         _allPlaylists = Records(sortBy: [SortDescriptor(\.name)])
@@ -41,8 +41,8 @@ struct TrackDetail: View {
                 Picker("Rating", selection: $track.rating) {
                     ForEach(Rating.allCases, id: \.self) { Text($0 == .unrated ? "Unrated" : String(repeating: "★", count: $0.rawValue)) }
                 }
-                // The picker sets the to-one reference through `@Referenced`'s binding. Setting nil removes it.
-                Picker("Genre", selection: $genre) {
+                // The picker sets the to-one reference through `$genre.binding`. Setting nil removes it.
+                Picker("Genre", selection: $genre.binding) {
                     Text("None").tag(Genre?.none)
                     ForEach(genres) { Text($0.name).tag(Optional($0)) }
                 }
@@ -51,21 +51,21 @@ struct TrackDetail: View {
             }
             Section("Playlists") {
                 ForEach(playlists) { NavigationLink($0.name, value: Route.playlist($0.id)) }
-                    .onDelete { try? $playlists.remove(atOffsets: $0) }
+                    .onDelete { $playlists.remove(atOffsets: $0) }
                 Menu("Add to Playlist") {
                     ForEach(allPlaylists.filter { list in !playlists.contains { $0.id == list.id } }) { list in
-                        Button(list.name) { $playlists.append(list) }
+                        Button(list.name) { $playlists.insert(list) }
                     }
                 }
             }
             Section("Similar Tracks") {
                 // A self-answering many-to-many: adding B to A's similar tracks shows A in B's.
                 ForEach(similar) { NavigationLink($0.name, value: Route.track($0.id)) }
-                    .onDelete { try? $similar.remove(atOffsets: $0) }
+                    .onDelete { $similar.remove(atOffsets: $0) }
                 Button("Add Random Similar Track") {
                     let count: Int = (try? context.count(Track.self, in: zone)) ?? 0
                     let pick: [Track] = (try? context.fetch(Track.self, sortBy: [SortDescriptor(\.id)], offset: Int.random(in: 0..<max(count, 1)), limit: 1, in: zone)) ?? []
-                    if let other = pick.first, other.id != track.id { $similar.append(other) }
+                    if let other = pick.first, other.id != track.id { $similar.insert(other) }
                 }
             }
             SyncStatus(value: track)

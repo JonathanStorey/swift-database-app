@@ -13,7 +13,7 @@ struct Artist: Codable, Identifiable, Hashable, Sendable {
     @Indexed var name: String = ""
     /// A portrait the user picks, kept beside the value rather than in its JSON.
     @Asset var portrait: Artwork? = nil
-    @References(deleteRule: .cascade) var albums: References<Album>
+    @References(deleteRule: .cascade) var albums: [Album]
 
     init(id: Int, name: String = "") {
         self.id = id
@@ -26,8 +26,8 @@ struct Album: Codable, Identifiable, Hashable, Sendable {
     @Indexed var title: String = ""
     var released: Int? = nil
     @Asset var cover: Artwork? = nil
-    @Reference(from: \Artist.albums) var artist: Reference<Artist>
-    @References(deleteRule: .cascade) var tracks: References<Track>
+    @Reference(from: \Artist.albums) var artist: Artist?
+    @References(deleteRule: .cascade) var tracks: [Track]
 
     init(id: Int, title: String = "") {
         self.id = id
@@ -47,11 +47,11 @@ struct Track: Codable, Identifiable, Hashable, Sendable {
     /// Added after the first version: `JSONDefaultable` fills saved values that lack it.
     var rating: Rating = .unrated
 
-    @Reference(from: \Album.tracks) var album: Reference<Album>
-    @Reference var genre: Reference<Genre>
-    @Reference var mediaType: Reference<MediaType>
-    @References(from: \Playlist.tracks) var playlists: References<Playlist>
-    @References(from: \Track.self) var similar: References<Track>
+    @Reference(from: \Album.tracks) var album: Album?
+    @Reference var genre: Genre?
+    @Reference var mediaType: MediaType?
+    @References(from: \Playlist.tracks) var playlists: [Playlist]
+    @References(from: \Track.self) var similar: [Track]
 
     var duration: Duration { .milliseconds(milliseconds) }
 
@@ -68,7 +68,7 @@ struct Track: Codable, Identifiable, Hashable, Sendable {
 struct Genre: Codable, Identifiable, Hashable, Sendable {
     var id: Int
     @Indexed var name: String = ""
-    @References(from: \Track.genre) var tracks: References<Track>
+    @References(from: \Track.genre) var tracks: [Track]
 
     init(id: Int, name: String) {
         self.id = id

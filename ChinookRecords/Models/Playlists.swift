@@ -8,8 +8,8 @@ struct Playlist: Codable, Identifiable, Hashable, Sendable {
     var id: Int
     @Indexed var name: String = ""
     var notes: String = ""
-    @References var tracks: References<Track>
-    @References(deleteRule: .deleteOrphans) var moods: References<Mood>
+    @References var tracks: [Track]
+    @References(deleteRule: .deleteOrphans) var moods: [Mood]
 
     init(id: Int, name: String) {
         self.id = id
@@ -21,7 +21,7 @@ struct Playlist: Codable, Identifiable, Hashable, Sendable {
 struct Mood: Codable, Identifiable, Hashable, Sendable {
     var id: String
     var name: String
-    @References(from: \Playlist.moods) var playlists: References<Playlist>
+    @References(from: \Playlist.moods) var playlists: [Playlist]
 
     init(name: String) {
         id = name.lowercased()
