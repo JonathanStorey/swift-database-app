@@ -42,26 +42,26 @@ struct ChinookTests {
     }
 
     @Test func everyTrackHasItsAlbumGenreAndMediaType() throws {
-        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$album.id == nil }) == 0)
-        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$genre.id == nil }) == 0)
-        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$mediaType.id == nil }) == 0)
-        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$genre.id == 1 }) == 1297, "Rock")
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.album == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.genre == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.mediaType == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.genre?.id == 1 }) == 1297, "Rock")
     }
 
     @Test func referencesReadFromEitherSide() throws {
         let acdc: Artist = try #require(try context.fetch(Artist.self, id: 1))
-        #expect(try context.fetch(acdc.$albums).count == 2)
+        #expect(try context.fetch(acdc.albums).count == 2)
 
         let music: Playlist = try #require(try context.fetch(Playlist.self, id: 1))
-        #expect(try context.fetch(music.$tracks).count == 3290)
+        #expect(try context.fetch(music.tracks).count == 3290)
 
         let manager: Employee = try #require(try context.fetch(Employee.self, id: 1))
-        #expect(try context.fetch(manager.$reports).count == 2)
+        #expect(try context.fetch(manager.reports).count == 2)
         let rep: Employee = try #require(try context.fetch(Employee.self, id: 3))
-        #expect(try context.fetch(rep.$customers).count == 21)
+        #expect(try context.fetch(rep.customers).count == 21)
 
         let customer: Customer = try #require(try context.fetch(Customer.self, id: 1))
-        #expect(try context.fetch(customer.$invoices).count == 7)
+        #expect(try context.fetch(customer.invoices).count == 7)
     }
 
     // MARK: Queries the views run
@@ -105,7 +105,7 @@ struct ChinookTests {
         let lines: [InvoiceLine] = try context.fetch(InvoiceLine.self)
         var named: Int = 0
         let hops: Duration = try clock.measure {
-            for line in lines where try context.fetch(line.$track) != nil { named += 1 }
+            for line in lines where try context.fetch(line.track) != nil { named += 1 }
         }
         #expect(named == 2240)
 

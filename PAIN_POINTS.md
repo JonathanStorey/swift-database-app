@@ -126,3 +126,9 @@ writes use `$tracks.insert(_:)`, `$tracks.remove(_:)` and `at: \Album.$tracks`.
     `$card.insert(edited)` returns `false` for the card it already holds. Works, reads long.
 26. **Pickers bind `$genre.binding`, not `$genre`.** One word more than `@Referenced` took, and the same as the docs.
 
+
+## H. Relationships named by their property (December 15)
+
+Database PR 67 names a relationship by the property itself outside a view. The app now reads
+`context.fetchCount(artist.albums)`, seeds with `at: \Artist.albums`, and queries `#Predicate { $0.manager == nil }`
+and `$0.genre?.id == 1`. `$albums` remains only where a view is handed its storage, `_albums = artist.$albums`.
