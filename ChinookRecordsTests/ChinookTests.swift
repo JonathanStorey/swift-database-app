@@ -24,28 +24,28 @@ struct ChinookTests {
     // MARK: Seed
 
     @Test func everyTableIsSeeded() throws {
-        #expect(try database.count(Artist.self) == 275)
-        #expect(try database.count(Album.self) == 347)
-        #expect(try database.count(Genre.self) == 25)
-        #expect(try database.count(MediaType.self) == 5)
-        #expect(try database.count(Track.self) == 3503)
-        #expect(try database.count(Playlist.self) == 18)
-        #expect(try database.count(Employee.self) == 8)
-        #expect(try database.count(Customer.self) == 59)
-        #expect(try database.count(Invoice.self) == 412)
-        #expect(try database.count(InvoiceLine.self) == 2240)
+        #expect(try database.fetchCount(Artist.self) == 275)
+        #expect(try database.fetchCount(Album.self) == 347)
+        #expect(try database.fetchCount(Genre.self) == 25)
+        #expect(try database.fetchCount(MediaType.self) == 5)
+        #expect(try database.fetchCount(Track.self) == 3503)
+        #expect(try database.fetchCount(Playlist.self) == 18)
+        #expect(try database.fetchCount(Employee.self) == 8)
+        #expect(try database.fetchCount(Customer.self) == 59)
+        #expect(try database.fetchCount(Invoice.self) == 412)
+        #expect(try database.fetchCount(InvoiceLine.self) == 2240)
     }
 
     @Test func seedingAgainWritesNothing() throws {
         #expect(try database.seedChinook() == 0)
-        #expect(try database.count(Artist.self) == 275)
+        #expect(try database.fetchCount(Artist.self) == 275)
     }
 
     @Test func everyTrackHasItsAlbumGenreAndMediaType() throws {
-        #expect(try database.count(Track.self, where: #Predicate { $0.$album.id == nil }) == 0)
-        #expect(try database.count(Track.self, where: #Predicate { $0.$genre.id == nil }) == 0)
-        #expect(try database.count(Track.self, where: #Predicate { $0.$mediaType.id == nil }) == 0)
-        #expect(try database.count(Track.self, where: #Predicate { $0.$genre.id == 1 }) == 1297, "Rock")
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$album.id == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$genre.id == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$mediaType.id == nil }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.$genre.id == 1 }) == 1297, "Rock")
     }
 
     @Test func referencesReadFromEitherSide() throws {
@@ -75,11 +75,11 @@ struct ChinookTests {
     }
 
     @Test func priceIncreaseReachesEveryCheapTrack() throws {
-        #expect(try database.count(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 3290)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 3290)
         try database.transaction { batch in
             batch.update(Track.self, where: #Predicate { $0.unitPrice < 1 }) { $0.unitPrice *= Decimal(string: "1.1")! }
         }
-        #expect(try database.count(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 0)
+        #expect(try database.fetchCount(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 0)
     }
 
     @Test func aDraftShowsInQueriesBeforeItSaves() throws {
@@ -89,9 +89,9 @@ struct ChinookTests {
         let last: Track? = try context.fetch(Track.self, sortBy: [SortDescriptor(\.name, order: .reverse)], limit: 1).first
         #expect(last?.id == 1)
         let saved: Predicate<Track> = #Predicate { $0.id == 1 && $0.name == "Zzz Last" }
-        #expect(try database.count(Track.self, where: saved) == 0, "Not saved yet.")
+        #expect(try database.fetchCount(Track.self, where: saved) == 0, "Not saved yet.")
         try context.save()
-        #expect(try database.count(Track.self, where: saved) == 1)
+        #expect(try database.fetchCount(Track.self, where: saved) == 1)
     }
 
     // MARK: Timings

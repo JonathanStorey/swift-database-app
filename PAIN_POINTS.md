@@ -119,8 +119,9 @@ writes use `$tracks.insert(_:)`, `$tracks.remove(_:)` and `at: \Album.$tracks`.
     `playlist.tracks.count` and `mood.playlists.count` were free while a fetched value carried ids. A model now holds
     none, so each row reads `(try? context.fetch(artist.$albums).count) ?? 0`, which decodes every album to count
     them. A playlist row decodes up to 3,290 tracks.
-    **Proposal:** `context.count(artist.$albums) -> Int`, one indexed `COUNT` on the references table that observes
-    only that property's references, as `count(_:where:)` is to `fetch(_:where:)`.
+    **Fixed in database PR 65:** `context.fetchCount(artist.$albums)` counts what `fetch` reads, drafts included and
+    deleted values left out, without decoding any. `count(_:where:in:)` is `fetchCount(_:where:in:)`, as SwiftData
+    names it. The rows above use it.
 25. **Editing a to-one target takes the binding.** `$card.binding.wrappedValue = edited` drafts the edit, since
     `$card.insert(edited)` returns `false` for the card it already holds. Works, reads long.
 26. **Pickers bind `$genre.binding`, not `$genre`.** One word more than `@Referenced` took, and the same as the docs.

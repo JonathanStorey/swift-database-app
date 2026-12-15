@@ -522,7 +522,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/JonathanStorey/swift-database";
 			requirement = {
-				branch = main;
+				branch = "claude/project-thread-dva330";
 				kind = branch;
 			};
 		};
