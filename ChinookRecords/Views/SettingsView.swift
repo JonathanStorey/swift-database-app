@@ -43,17 +43,23 @@ struct SettingsView: View {
                 Button("Raise Prices Under $1 by 10%") {
                     run {
                         let zone: Zone = preferences.zone
-                        try context.database.transaction { batch in
-                            batch.update(Track.self, where: #Predicate { $0.unitPrice < 1 }, in: zone) { $0.unitPrice *= Decimal(string: "1.1")! }
+                        let tracks: [Track] = try context.fetch(Track.self, where: #Predicate { $0.unitPrice < 1 }, in: zone)
+                        for var track in tracks {
+                            track.unitPrice *= Decimal(string: "1.1")!
+                            context.insert(track, in: zone)
                         }
+                        message = "Raised \(tracks.count) prices as drafts. Save or discard them above."
                     }
                 }
                 Button("Reset Every Play Count") {
                     run {
                         let zone: Zone = preferences.zone
-                        try context.database.transaction { batch in
-                            batch.update(Track.self, where: #Predicate { $0.plays.rawValue > 0 }, in: zone) { $0.plays.rawValue = 0 }
+                        let tracks: [Track] = try context.fetch(Track.self, where: #Predicate { $0.plays.rawValue > 0 }, in: zone)
+                        for var track in tracks {
+                            track.plays.rawValue = 0
+                            context.insert(track, in: zone)
                         }
+                        message = "Reset \(tracks.count) play counts as drafts. Save or discard them above."
                     }
                 }
                 Button("Delete Unrated Tracks Under 30 Seconds", role: .destructive) {
