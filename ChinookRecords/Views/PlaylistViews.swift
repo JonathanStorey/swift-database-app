@@ -13,14 +13,14 @@ struct PlaylistList: View {
                 ForEach($playlists) { $playlist in
                     NavigationLink(value: Route.playlist(playlist.id)) {
                         // A model holds no references, so the count is read through the context.
-                        LabeledContent(playlist.name, value: "\((try? context.fetch(playlist.$tracks).count) ?? 0)")
+                        LabeledContent(playlist.name, value: "\((try? context.fetchCount(playlist.$tracks)) ?? 0)")
                     }
                 }
                 .onDelete { try? $playlists.delete(atOffsets: $0) }
             }
             // Moods are deleted with the last playlist holding them (`.deleteOrphans`), which this section shows.
             Section("Moods in Use") {
-                ForEach(moods) { mood in LabeledContent(mood.name, value: "\((try? context.fetch(mood.$playlists).count) ?? 0) playlists") }
+                ForEach(moods) { mood in LabeledContent(mood.name, value: "\((try? context.fetchCount(mood.$playlists)) ?? 0) playlists") }
             }
         }
         .navigationTitle("Playlists")

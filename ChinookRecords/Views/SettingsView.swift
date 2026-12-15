@@ -198,7 +198,7 @@ private struct Counts: View {
     }
 
     private func row<T: Codable & Identifiable>(_ title: String, _ type: T.Type) -> some View where T.ID: Codable & Sendable {
-        LabeledContent(title, value: ((try? context.count(type, in: zone)) ?? 0).formatted())
+        LabeledContent(title, value: ((try? context.fetchCount(type, in: zone)) ?? 0).formatted())
     }
 }
 

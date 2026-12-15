@@ -63,7 +63,7 @@ struct TrackDetail: View {
                 ForEach(similar) { NavigationLink($0.name, value: Route.track($0.id)) }
                     .onDelete { $similar.remove(atOffsets: $0) }
                 Button("Add Random Similar Track") {
-                    let count: Int = (try? context.count(Track.self, in: zone)) ?? 0
+                    let count: Int = (try? context.fetchCount(Track.self, in: zone)) ?? 0
                     let pick: [Track] = (try? context.fetch(Track.self, sortBy: [SortDescriptor(\.id)], offset: Int.random(in: 0..<max(count, 1)), limit: 1, in: zone)) ?? []
                     if let other = pick.first, other.id != track.id { $similar.insert(other) }
                 }

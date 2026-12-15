@@ -8,7 +8,7 @@ extension Database {
     /// Returns how many values and references it wrote, or `0` when the zone was already seeded.
     @discardableResult
     func seedChinook(in zone: Zone = .default) throws -> Int {
-        guard try count(Artist.self, in: zone) == 0 else { return 0 }
+        guard try fetchCount(Artist.self, in: zone) == 0 else { return 0 }
         let url: URL = Bundle.main.url(forResource: "Chinook", withExtension: "json")!
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601

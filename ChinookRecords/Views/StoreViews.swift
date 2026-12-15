@@ -36,7 +36,7 @@ private struct CustomerList: View {
                         Text(customer.name)
                         Text(customer.address.country).font(.caption).foregroundStyle(.secondary)
                     }
-                    .badge((try? context.fetch(customer.$invoices).count) ?? 0)
+                    .badge((try? context.fetchCount(customer.$invoices)) ?? 0)
                 }
                 .onAppear { if customer.id == customers.last?.id { $customers.loadMore() } }
             }
@@ -103,7 +103,7 @@ struct CustomerDetail: View {
             Section("\(invoices.count) Invoices") {
                 ForEach(invoices.sorted { $0.date > $1.date }) { invoice in
                     NavigationLink(value: Route.invoice(invoice.id)) {
-                        LabeledContent(invoice.date.formatted(date: .abbreviated, time: .omitted), value: "\((try? context.fetch(invoice.$lines).count) ?? 0) lines")
+                        LabeledContent(invoice.date.formatted(date: .abbreviated, time: .omitted), value: "\((try? context.fetchCount(invoice.$lines)) ?? 0) lines")
                     }
                 }
             }
