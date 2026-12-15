@@ -8,7 +8,7 @@ options:
 packages:
   SwiftDatabase:
     url: https://github.com/JonathanStorey/swift-database
-    branch: claude/project-thread-dva330
+    branch: main
 settings:
   base:
     SWIFT_VERSION: "6.0"
