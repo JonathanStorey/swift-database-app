@@ -4,7 +4,7 @@ import SwiftUI
 struct TrackDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
-    @Binding var track: Track
+    @Record var track: Track
     @Reference private var album: Album?
     @Reference private var genre: Genre?
     @Reference private var mediaType: MediaType?
@@ -13,14 +13,13 @@ struct TrackDetail: View {
     @Records private var genres: [Genre]
     @Records private var allPlaylists: [Playlist]
 
-    init(track: Binding<Track>) {
-        _track = track
-        let value: Track = track.wrappedValue
-        _album = value.$album
-        _genre = value.$genre
-        _mediaType = value.$mediaType
-        _playlists = value.$playlists
-        _similar = value.$similar
+    init(track: Track) {
+        _track = Record(wrappedValue: track)
+        _album = track.$album
+        _genre = track.$genre
+        _mediaType = track.$mediaType
+        _playlists = track.$playlists
+        _similar = track.$similar
         // Both read the environment's zone as the view updates, though they are made here in `init`.
         _genres = Records(sortBy: [SortDescriptor(\.name)])
         _allPlaylists = Records(sortBy: [SortDescriptor(\.name)])
@@ -34,7 +33,7 @@ struct TrackDetail: View {
                 LabeledContent("Length", value: track.duration.formatted(.time(pattern: .minuteSecond)))
                 LabeledContent("Size", value: track.bytes.formatted(.byteCount(style: .file)))
                 TextField("Price", value: $track.unitPrice, format: .currency(code: "USD"))
-                if let album { NavigationLink("On \(album.title)", value: Route.album(album.id)) }
+                if let album { NavigationLink("On \(album.title)", value: Route.album(album)) }
                 LabeledContent("Media", value: mediaType?.name ?? "None")
             }
             Section {
@@ -50,7 +49,7 @@ struct TrackDetail: View {
                 Button("Play", systemImage: "play.fill") { track.plays.rawValue += 1 }
             }
             Section("Playlists") {
-                ForEach(playlists) { NavigationLink($0.name, value: Route.playlist($0.id)) }
+                ForEach(playlists) { NavigationLink($0.name, value: Route.playlist($0)) }
                     .onDelete { $playlists.remove(atOffsets: $0) }
                 Menu("Add to Playlist") {
                     ForEach(allPlaylists.filter { list in !playlists.contains { $0.id == list.id } }) { list in
@@ -60,7 +59,7 @@ struct TrackDetail: View {
             }
             Section("Similar Tracks") {
                 // A self-answering many-to-many: adding B to A's similar tracks shows A in B's.
-                ForEach(similar) { NavigationLink($0.name, value: Route.track($0.id)) }
+                ForEach(similar) { NavigationLink($0.name, value: Route.track($0)) }
                     .onDelete { $similar.remove(atOffsets: $0) }
                 Button("Add Random Similar Track") {
                     let count: Int = (try? context.fetchCount(Track.self, in: zone)) ?? 0

@@ -30,7 +30,7 @@ private struct ArtistResults: View {
     var body: some View {
         List {
             ForEach(artists) { artist in
-                NavigationLink(value: Route.artist(artist.id)) {
+                NavigationLink(value: Route.artist(artist)) {
                     LabeledContent(artist.name, value: "\((try? context.fetchCount(artist.albums)) ?? 0) albums")
                 }
                 .onAppear { if artist.id == artists.last?.id { $artists.loadMore() } }
@@ -54,12 +54,12 @@ private struct ArtistResults: View {
 struct ArtistDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
-    @Binding var artist: Artist
+    @Record var artist: Artist
     @References private var albums: [Album]
 
-    init(artist: Binding<Artist>) {
-        _artist = artist
-        _albums = artist.wrappedValue.$albums
+    init(artist: Artist) {
+        _artist = Record(wrappedValue: artist)
+        _albums = artist.$albums
     }
 
     var body: some View {
@@ -70,7 +70,7 @@ struct ArtistDetail: View {
             }
             Section("Albums") {
                 ForEach(albums) { album in
-                    NavigationLink(album.title, value: Route.album(album.id))
+                    NavigationLink(album.title, value: Route.album(album))
                 }
                 .onDelete { offsets in
                     // Removing the reference leaves the album; deleting the artist would cascade to it.
@@ -90,16 +90,16 @@ struct ArtistDetail: View {
 struct AlbumDetail: View {
     @Environment(AppDatabase.Context.self) private var context
     @Environment(\.databaseZone) private var zone
-    @Binding var album: Album
+    @Record var album: Album
     @Reference private var artist: Artist?
     @References private var tracks: [Track]
     @DataStorage("preferences") private var preferences = Preferences()
     @State private var copied: Zone?
 
-    init(album: Binding<Album>) {
-        _album = album
-        _artist = album.wrappedValue.$artist
-        _tracks = album.wrappedValue.$tracks
+    init(album: Album) {
+        _album = Record(wrappedValue: album)
+        _artist = album.$artist
+        _tracks = album.$tracks
     }
 
     var body: some View {
@@ -108,11 +108,11 @@ struct AlbumDetail: View {
                 TextField("Title", text: $album.title)
                 TextField("Released", value: $album.released, format: .number.grouping(.never))
                 ArtworkPicker(title: "Cover", artwork: $album.cover)
-                if let artist { NavigationLink("By \(artist.name)", value: Route.artist(artist.id)) }
+                if let artist { NavigationLink("By \(artist.name)", value: Route.artist(artist)) }
             }
             Section("Tracks: \(tracks.count), \(Duration.milliseconds(tracks.map(\.milliseconds).reduce(0, +)).formatted(.time(pattern: .hourMinuteSecond)))") {
                 ForEach($tracks) { $track in
-                    NavigationLink(value: Route.track(track.id)) {
+                    NavigationLink(value: Route.track(track)) {
                         TextField("Name", text: $track.name)
                     }
                 }
@@ -199,7 +199,7 @@ private struct TrackResults: View {
 
     var body: some View {
         List(tracks) { track in
-            NavigationLink(value: Route.track(track.id)) {
+            NavigationLink(value: Route.track(track)) {
                 VStack(alignment: .leading) {
                     Text(track.name)
                     if showsComposer, let composer = track.composer { Text(composer).font(.caption).foregroundStyle(.secondary) }

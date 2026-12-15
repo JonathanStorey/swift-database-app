@@ -30,7 +30,7 @@ test log. CI runs them on an iPhone simulator.
 | `JSONDefaultable` | `Rating` |
 | `@Records` with batches, search, insert, delete | every list |
 | `@References` lists, `@Reference` pickers (`$x.binding`) | detail views, `InvoiceLineRow` |
-| `@Record` by id, `databaseZone(_:)` | `RecordDestination` for every route, `RootView` |
+| `@Record`, `databaseZone(_:)` | every detail view a `Route` shows, `RootView` |
 | `@DataStorage`, per app and per zone | `Preferences`, `ZoneSettings` |
 | Zones | Settings › Zones: add, seed, rename, delete; Album › Copy to Zone |
 | Context save, rollback, undo, autosave, `hasChanges` | Settings › Edits |
