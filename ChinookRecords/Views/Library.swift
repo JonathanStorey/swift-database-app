@@ -31,7 +31,7 @@ private struct ArtistResults: View {
         List {
             ForEach(artists) { artist in
                 NavigationLink(value: Route.artist(artist.id)) {
-                    LabeledContent(artist.name, value: "\((try? context.fetchCount(artist.$albums)) ?? 0) albums")
+                    LabeledContent(artist.name, value: "\((try? context.fetchCount(artist.albums)) ?? 0) albums")
                 }
                 .onAppear { if artist.id == artists.last?.id { $artists.loadMore() } }
             }

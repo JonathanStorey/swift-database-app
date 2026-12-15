@@ -51,23 +51,23 @@ extension Database {
                 + employees.count + customers.count + invoices.count + lines.count
 
             // Then the references, each a row of its own, written by id. Chinook's foreign keys become one side of each relationship.
-            for row in seed.albums { batch.insert(id: row.id, into: row.artist, at: \Artist.$albums, in: zone) }
+            for row in seed.albums { batch.insert(id: row.id, into: row.artist, at: \Artist.albums, in: zone) }
             for row in seed.tracks {
-                if let album: Int = row.album { batch.insert(id: row.id, into: album, at: \Album.$tracks, in: zone) }
-                if let genre: Int = row.genre { batch.insert(id: genre, into: row.id, at: \Track.$genre, in: zone) }
-                batch.insert(id: row.mediaType, into: row.id, at: \Track.$mediaType, in: zone)
+                if let album: Int = row.album { batch.insert(id: row.id, into: album, at: \Album.tracks, in: zone) }
+                if let genre: Int = row.genre { batch.insert(id: genre, into: row.id, at: \Track.genre, in: zone) }
+                batch.insert(id: row.mediaType, into: row.id, at: \Track.mediaType, in: zone)
             }
-            for pair in seed.playlistTracks { batch.insert(id: pair[1], into: pair[0], at: \Playlist.$tracks, in: zone) }
+            for pair in seed.playlistTracks { batch.insert(id: pair[1], into: pair[0], at: \Playlist.tracks, in: zone) }
             for row in seed.employees {
-                if let manager: Int = row.manager { batch.insert(id: row.id, into: manager, at: \Employee.$reports, in: zone) }
+                if let manager: Int = row.manager { batch.insert(id: row.id, into: manager, at: \Employee.reports, in: zone) }
             }
             for row in seed.customers {
-                if let rep: Int = row.supportRep { batch.insert(id: row.id, into: rep, at: \Employee.$customers, in: zone) }
+                if let rep: Int = row.supportRep { batch.insert(id: row.id, into: rep, at: \Employee.customers, in: zone) }
             }
-            for row in seed.invoices { batch.insert(id: row.id, into: row.customer, at: \Customer.$invoices, in: zone) }
+            for row in seed.invoices { batch.insert(id: row.id, into: row.customer, at: \Customer.invoices, in: zone) }
             for row in seed.invoiceLines {
-                batch.insert(id: row.id, into: row.invoice, at: \Invoice.$lines, in: zone)
-                batch.insert(id: row.track, into: row.id, at: \InvoiceLine.$track, in: zone)
+                batch.insert(id: row.id, into: row.invoice, at: \Invoice.lines, in: zone)
+                batch.insert(id: row.track, into: row.id, at: \InvoiceLine.track, in: zone)
             }
             written += seed.albums.count + seed.tracks.count * 3 + seed.playlistTracks.count + seed.employees.count
                 + seed.customers.count + seed.invoices.count + seed.invoiceLines.count * 2
