@@ -11,7 +11,7 @@ struct PlaylistList: View {
         List {
             Section {
                 ForEach($playlists) { $playlist in
-                    NavigationLink(value: Route.playlist(playlist.id)) {
+                    NavigationLink(value: Route.playlist(playlist)) {
                         // A model holds no references, so the count is read through the context.
                         LabeledContent(playlist.name, value: "\((try? context.fetchCount(playlist.tracks)) ?? 0)")
                     }
@@ -33,16 +33,16 @@ struct PlaylistList: View {
 }
 
 struct PlaylistDetail: View {
-    @Binding var playlist: Playlist
+    @Record var playlist: Playlist
     @References private var tracks: [Track]
     @References private var moods: [Mood]
     @State private var newMood: String = ""
     @State private var isAddingTracks: Bool = false
 
-    init(playlist: Binding<Playlist>) {
-        _playlist = playlist
-        _tracks = playlist.wrappedValue.$tracks
-        _moods = playlist.wrappedValue.$moods
+    init(playlist: Playlist) {
+        _playlist = Record(wrappedValue: playlist)
+        _tracks = playlist.$tracks
+        _moods = playlist.$moods
     }
 
     var body: some View {
@@ -62,7 +62,7 @@ struct PlaylistDetail: View {
                     }
             }
             Section("\(tracks.count) Tracks") {
-                ForEach(tracks) { track in NavigationLink(track.name, value: Route.track(track.id)) }
+                ForEach(tracks) { track in NavigationLink(track.name, value: Route.track(track)) }
                     .onDelete { $tracks.remove(atOffsets: $0) }
                 Button("Add Tracks", systemImage: "plus") { isAddingTracks = true }
             }

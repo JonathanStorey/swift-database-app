@@ -76,9 +76,12 @@ struct ChinookTests {
 
     @Test func priceIncreaseReachesEveryCheapTrack() throws {
         #expect(try database.fetchCount(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 3290)
-        try database.transaction { batch in
-            batch.update(Track.self, where: #Predicate { $0.unitPrice < 1 }) { $0.unitPrice *= Decimal(string: "1.1")! }
+        for var track in try context.fetch(Track.self, where: #Predicate { $0.unitPrice < 1 }) {
+            track.unitPrice *= Decimal(string: "1.1")!
+            context.insert(track)
         }
+        #expect(try context.fetchCount(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 0, "Drafts show at once.")
+        try context.save()
         #expect(try database.fetchCount(Track.self, where: #Predicate { $0.unitPrice < 1 }) == 0)
     }
 

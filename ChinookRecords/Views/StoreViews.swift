@@ -31,7 +31,7 @@ private struct CustomerList: View {
     var body: some View {
         List {
             ForEach(customers) { customer in
-                NavigationLink(value: Route.customer(customer.id)) {
+                NavigationLink(value: Route.customer(customer)) {
                     VStack(alignment: .leading) {
                         Text(customer.name)
                         Text(customer.address.country).font(.caption).foregroundStyle(.secondary)
@@ -48,17 +48,17 @@ private struct CustomerList: View {
 
 struct CustomerDetail: View {
     @Environment(AppDatabase.Context.self) private var context
-    @Binding var customer: Customer
+    @Record var customer: Customer
     @Reference private var supportRep: Employee?
     @Reference private var card: LoyaltyCard?
     @References private var invoices: [Invoice]
     @Records private var employees: [Employee]
 
-    init(customer: Binding<Customer>) {
-        _customer = customer
-        _supportRep = customer.wrappedValue.$supportRep
-        _card = customer.wrappedValue.$card
-        _invoices = customer.wrappedValue.$invoices
+    init(customer: Customer) {
+        _customer = Record(wrappedValue: customer)
+        _supportRep = customer.$supportRep
+        _card = customer.$card
+        _invoices = customer.$invoices
         _employees = Records(where: #Predicate { $0.title.localizedStandardContains("Sales") }, sortBy: [SortDescriptor(\.lastName)])
     }
 
@@ -82,7 +82,7 @@ struct CustomerDetail: View {
                     Text("None").tag(Employee?.none)
                     ForEach(employees) { Text($0.name).tag(Optional($0)) }
                 }
-                if let supportRep { NavigationLink("About \(supportRep.firstName)", value: Route.employee(supportRep.id)) }
+                if let supportRep { NavigationLink("About \(supportRep.firstName)", value: Route.employee(supportRep)) }
             }
             Section("Loyalty Card") {
                 // One-to-one with `.cascade`: setting a new card replaces the old reference, and deleting the
@@ -102,7 +102,7 @@ struct CustomerDetail: View {
             }
             Section("\(invoices.count) Invoices") {
                 ForEach(invoices.sorted { $0.date > $1.date }) { invoice in
-                    NavigationLink(value: Route.invoice(invoice.id)) {
+                    NavigationLink(value: Route.invoice(invoice)) {
                         LabeledContent(invoice.date.formatted(date: .abbreviated, time: .omitted), value: "\((try? context.fetchCount(invoice.lines)) ?? 0) lines")
                     }
                 }
@@ -114,21 +114,21 @@ struct CustomerDetail: View {
 }
 
 struct InvoiceDetail: View {
-    @Binding var invoice: Invoice
+    @Record var invoice: Invoice
     @Reference private var customer: Customer?
     @References private var lines: [InvoiceLine]
 
-    init(invoice: Binding<Invoice>) {
-        _invoice = invoice
-        _customer = invoice.wrappedValue.$customer
-        _lines = invoice.wrappedValue.$lines
+    init(invoice: Invoice) {
+        _invoice = Record(wrappedValue: invoice)
+        _customer = invoice.$customer
+        _lines = invoice.$lines
     }
 
     var body: some View {
         Form {
             Section {
                 DatePicker("Date", selection: $invoice.date, displayedComponents: .date)
-                if let customer { NavigationLink(customer.name, value: Route.customer(customer.id)) }
+                if let customer { NavigationLink(customer.name, value: Route.customer(customer)) }
                 LabeledContent("Bill To", value: "\(invoice.billing.city), \(invoice.billing.country)")
             }
             Section("Lines") {
@@ -179,12 +179,12 @@ private struct EmployeeNode: View {
 
     var body: some View {
         if reports.isEmpty {
-            NavigationLink(value: Route.employee(employee.id)) { label }
+            NavigationLink(value: Route.employee(employee)) { label }
         } else {
             DisclosureGroup {
                 ForEach(reports) { EmployeeNode(employee: $0) }
             } label: {
-                NavigationLink(value: Route.employee(employee.id)) { label }
+                NavigationLink(value: Route.employee(employee)) { label }
             }
         }
     }
@@ -198,15 +198,15 @@ private struct EmployeeNode: View {
 }
 
 struct EmployeeDetail: View {
-    @Binding var employee: Employee
+    @Record var employee: Employee
     @Reference private var manager: Employee?
     @References private var customers: [Customer]
     @Records private var everyone: [Employee]
 
-    init(employee: Binding<Employee>) {
-        _employee = employee
-        _manager = employee.wrappedValue.$manager
-        _customers = employee.wrappedValue.$customers
+    init(employee: Employee) {
+        _employee = Record(wrappedValue: employee)
+        _manager = employee.$manager
+        _customers = employee.$customers
         _everyone = Records(sortBy: [SortDescriptor(\.lastName)])
     }
 
@@ -222,7 +222,7 @@ struct EmployeeDetail: View {
                 }
             }
             Section("\(customers.count) Customers") {
-                ForEach(customers) { NavigationLink($0.name, value: Route.customer($0.id)) }
+                ForEach(customers) { NavigationLink($0.name, value: Route.customer($0)) }
                     .onDelete { $customers.remove(atOffsets: $0) }
             }
         }

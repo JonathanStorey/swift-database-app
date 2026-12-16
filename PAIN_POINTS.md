@@ -8,7 +8,7 @@ changes that would answer them. Jonathan's notes from the first review are kept 
 | Group | Outcome | Where |
 |---|---|---|
 | A. Zones | **Resolved differently.** A concrete library `Zone` replaced server-typed zones, so points 1 to 4 are gone. `.databaseZone(_:)` puts the zone in the environment, `@Records` and `@DataStorage` without `in:` read it, and no view takes a zone parameter any more. Points 5 and 6 stay open (below). | database #43, #44 |
-| B. List to detail | **Resolved.** `@Record` reads one value by id, so every route here is `RecordDestination(value: Record(Album.self, id: id))`. The `Route` enum stays as plain navigation data. | database #45 |
+| B. List to detail | **Resolved.** Each `Route` carries its value, and each detail view declares `@Record var album: Album`, which shows the newest value with that id and drafts edits. | database #45, #70 |
 | C. `@Referenced` | **Settled by design, no change.** Wrapped values are get-only everywhere: edits go through `$card`. Chains still take a nested view (point 10). | wrapper review 12/9 |
 | D. Models | **Resolved.** `@Transient` removed, rawValue key paths already worked (now tested), Models.md says to write an `init`. | database #46 |
 | E. Writing | **Resolved.** Integer and `Date` ids documented as an app's own choice. The seed now writes references with `batch.insert(id:into:at:in:)` and keeps no dictionaries. 17 and 18 left as they are. | database #46 |
